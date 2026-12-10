@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Управление магазином · Маяк²</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/admin.css?v=2">
+  <script type="module" src="/admin.js?v=2"></script>
+</head>
+<body>
+  <a class="skip" href="#admin-main">К основному содержимому</a>
+  <header>
+    <div class="utility"><div class="wrap utility-inner"><span>Управление магазином</span><a href="/">На витрину</a></div></div>
+    <div class="wrap admin-masthead">
+      <a class="brand" href="/admin/" aria-label="Маяк², управление магазином">маяк<sup>2</sup></a>
+      <nav id="admin-navigation" aria-label="Разделы админки">
+        <a href="#products">Товары</a>
+        <a href="#import">Импорт прайса</a>
+        <a href="#orders">Заказы <span id="new-orders" hidden></span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap admin-main" id="admin-main">
+    <p id="admin-feedback" class="admin-notice" role="status" hidden></p>
+
+    <section class="admin-panel" id="panel-products" aria-labelledby="admin-products-title">
+      <div class="admin-section-head">
+        <div><h1 id="admin-products-title">Товары</h1><p class="muted" id="admin-product-count">Загружаем каталог…</p></div>
+        <label class="order-field admin-search"><span class="sr-only">Найти товар</span><input id="admin-search" type="search" placeholder="Название или код товара"></label>
+      </div>
+      <div class="admin-list-heading" aria-hidden="true"><span>Товар</span><span>Цена</span><span>Доступно</span><span></span></div>
+      <ul class="admin-list" id="admin-products"></ul>
+    </section>
+
+    <section class="admin-panel" id="panel-import" aria-labelledby="admin-import-title" hidden>
+      <div class="admin-section-head"><div><h1 id="admin-import-title">Импорт прайса</h1><p class="muted">Загрузите выгрузку .xls и проверьте изменения перед публикацией.</p></div></div>
+      <form id="import-form" class="admin-surface import-form">
+        <label class="order-field">Файл прайса<input id="price-file" type="file" name="file" accept=".xls,application/vnd.ms-excel" required></label>
+        <button class="button dark" type="submit">Проверить прайс</button>
+        <p class="admin-field-message" id="import-message" role="status" hidden></p>
+      </form>
+      <section id="import-review" class="admin-surface import-review" aria-labelledby="import-review-title" hidden>
+        <h2 id="import-review-title">Предпросмотр изменений</h2>
+        <div id="import-summary" class="import-summary"></div>
+        <p class="muted">У существующих товаров обновятся цены, остатки и категории. Названия, характеристики и фото останутся в карточках.</p>
+        <div id="import-changes"></div>
+        <label class="stock-filter" id="disable-missing-field" hidden><input type="checkbox" id="disable-missing"> Обнулить остатки товаров, которых нет в этом прайсе</label>
+        <button class="button dark" type="button" id="publish-import">Опубликовать изменения</button>
+      </section>
+    </section>
+
+    <section class="admin-panel" id="panel-orders" aria-labelledby="admin-orders-title" hidden>
+      <div class="admin-section-head">
+        <div><h1 id="admin-orders-title">Заказы</h1><p class="muted" id="delivery-admin-tariff"></p></div>
+        <button class="button outline" type="button" id="refresh-orders">Обновить</button>
+      </div>
+      <div id="admin-orders" class="admin-orders"></div>
+    </section>
+  </main>
+
+  <dialog class="dialog admin-product-dialog" id="admin-product-dialog" aria-labelledby="editor-title">
+    <div class="sheet-grabber" aria-hidden="true"><span></span></div>
+    <form method="dialog" class="dialog-close"><button type="submit" class="icon-button" aria-label="Закрыть"><span class="icon" aria-hidden="true">close</span></button></form>
+    <h2 id="editor-title">Редактировать товар</h2>
+    <p class="muted" id="editor-code"></p>
+    <form id="editor-form" class="editor-form">
+      <label class="order-field">Название<input name="title" required maxlength="240"></label>
+      <div class="editor-numbers">
+        <label class="order-field">Цена, ₽<input name="price" type="number" min="0.01" max="1000000" step="0.01" required></label>
+        <label class="order-field">Доступно, шт.<input name="available" type="number" min="0" max="999999" step="1" required></label>
+        <label class="order-field">Ожидается, шт.<input name="incoming" type="number" min="0" max="999999" step="1" required></label>
+      </div>
+      <label class="order-field">Характеристики с новой строки<textarea name="details" rows="5"></textarea></label>
+      <button class="button dark" type="submit">Сохранить карточку</button>
+    </form>
+    <form id="photo-form" class="editor-photo-form">
+      <img id="editor-image" width="70" height="70" alt="" hidden>
+      <label class="order-field">Фото товара<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label>
+      <button class="button outline" type="submit">Загрузить фото</button>
+    </form>
+    <p id="editor-message" class="admin-field-message" role="status" hidden></p>
+  </dialog>
+</body>
+</html>

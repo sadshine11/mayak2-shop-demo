@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: mayak2-shop-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python tools/serve.py --host 0.0.0.0 --state-dir /tmp/mayak2-state
+    envVars:
+      - key: MAYAK_ADMIN_PASSWORD
+        generateValue: true

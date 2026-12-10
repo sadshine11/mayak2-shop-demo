@@ -1,0 +1,31 @@
+  <main class="container product-page" id="main-content">
+    <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+      <a href="/#catalog">Каталог</a>
+      <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+      <a href="$category_url">$category</a>
+    </nav>
+    <article class="product-sheet" aria-labelledby="product-title">
+      <header class="product-heading">
+        <p class="product-code">SKU $code</p>
+        <h1 id="product-title">$title</h1>
+      </header>
+      <div class="product-detail-layout">
+        <div class="product-detail-photo">$picture</div>
+        <div class="product-detail-body">
+          <div class="product-offer">
+            <div class="availability-badge$stock_badge_class">
+              <span class="availability-dot" aria-hidden="true"></span>
+              <span>$stock</span>
+            </div>
+            <p class="product-price amount">$price&nbsp;₽</p>
+            <button type="button" class="button dark product-buy-btn" id="product-buy" data-add="$code" disabled>
+              <span>В корзину</span>
+              <span class="icon" aria-hidden="true">shopping_bag</span>
+            </button>
+            <a class="product-delivery" href="/#delivery">Условия доставки и самовывоза</a>
+          </div>
+          $details
+        </div>
+      </div>
+    </article>
+  </main>
