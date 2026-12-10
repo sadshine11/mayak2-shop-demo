@@ -1,11 +1,18 @@
 const $ = (selector) => document.querySelector(selector);
+const APP_BASE = new URL("./", import.meta.url);
+const appUrl = (path) => new URL(String(path).replace(/^\//, ""), APP_BASE).href;
+const DELIVERY_TARIFF = { baseRubles: 500, perKmRubles: 35, maxKm: 50 };
+const DEMO_CATALOG_KEY = "mayak2-demo-catalog-overrides";
+const DEMO_PHOTO_KEY = "mayak2-demo-photo-overrides";
+const DEMO_ORDERS_KEY = "mayak2-demo-orders";
+
 const categories = [
-  { id: "large", name: "Крупная техника", thumb: "/assets/cat-large.webp" },
-  { id: "built-in", name: "Встраиваемая техника", thumb: "/assets/cat-built-in.webp" },
-  { id: "small", name: "Мелкая техника", thumb: "/assets/cat-small.webp" },
-  { id: "tv", name: "Телевизоры", thumb: "/assets/cat-tv.webp" },
-  { id: "climate", name: "Климатическая техника", thumb: "/assets/cat-climate.webp" },
-  { id: "coffee", name: "Кофемашины", thumb: "/assets/cat-coffee.webp" },
+  { id: "large", name: "Крупная техника", thumb: "assets/cat-large.webp" },
+  { id: "built-in", name: "Встраиваемая техника", thumb: "assets/cat-built-in.webp" },
+  { id: "small", name: "Мелкая техника", thumb: "assets/cat-small.webp" },
+  { id: "tv", name: "Телевизоры", thumb: "assets/cat-tv.webp" },
+  { id: "climate", name: "Климатическая техника", thumb: "assets/cat-climate.webp" },
+  { id: "coffee", name: "Кофемашины", thumb: "assets/cat-coffee.webp" },
   { id: "care", name: "Красота и здоровье" },
   { id: "computers", name: "Компьютерная техника" },
   { id: "accessories", name: "Аксессуары" },
@@ -94,7 +101,8 @@ function animateSpring({ from, to, velocity = 0, damping = 1.0, response = 0.34,
 
 function photoFor(productId) {
   const file = photos[productId]?.file ?? "";
-  return /^assets\/products\/[\w-]+\.webp$/.test(file) ? "/" + file : "";
+  if (file.startsWith("data:image/")) return file;
+  return /^assets\/products\/[\w-]+\.webp$/.test(file) ? appUrl(file) : "";
 }
 
 function productPhoto(product, eager = false) {
@@ -147,7 +155,7 @@ function renderCategories() {
   const alreadyVisible = stripEl.dataset.revealed === "1";
   stripEl.innerHTML = categories.slice(0, 6).filter(({ id }) => counts.has(id)).map(({ id, name, thumb }) => {
     const symbol = thumb
-      ? '<img class="category-tile__thumb" src="' + thumb + '" alt="" width="68" height="54">'
+      ? '<img class="category-tile__thumb" src="' + appUrl(thumb) + '" alt="" width="68" height="54">'
       : icon("inventory_2");
     return '<button class="category-tile' + (alreadyVisible || reducedMotionQuery.matches ? " is-visible" : "") + '" type="button" data-category="' + id + '" aria-pressed="' + (id === view.category) + '">' +
       symbol + '<span class="category-tile__label">' + escapeHTML(name.toLocaleLowerCase("ru")) + "</span></button>";
@@ -172,7 +180,7 @@ function renderProduct(product, index) {
   const { id, title, details, priceKopecks, available } = product;
   const safeId = escapeHTML(id);
   const safeTitle = escapeHTML(title);
-  const url = escapeHTML("/products/sku-" + encodeURIComponent(id) + "/");
+  const url = escapeHTML(appUrl("products/sku-" + encodeURIComponent(id) + "/"));
   const specs = details.slice(0, 2).map(escapeHTML).join(" · ");
   const badge = stockBadge(product);
 
@@ -248,7 +256,7 @@ function reset() {
 function revealCatalog() {
   const section = $("#catalog");
   if (section) section.scrollIntoView({ block: "start" });
-  else window.location.assign("/#catalog");
+  else window.location.assign(appUrl("#catalog"));
 }
 
 function notify(text) {
@@ -350,6 +358,74 @@ function renderCart(focusSelector) {
   if (focusSelector) (target.querySelector(focusSelector + ":not(:disabled)") ?? $("#start-checkout")).focus();
 }
 
+function computeDelivery(rawValue) {
+  const normalized = String(rawValue ?? "").trim().replace(",", ".");
+  const distance = Number(normalized);
+  if (!normalized || !Number.isFinite(distance) || distance < 0 || distance > DELIVERY_TARIFF.maxKm) {
+    throw new Error("Расстояние должно быть от 0 до " + DELIVERY_TARIFF.maxKm + " км.");
+  }
+  const billable = Math.ceil(distance);
+  return {
+    distanceKm: distance,
+    billableKm: billable,
+    priceKopecks: 100 * (DELIVERY_TARIFF.baseRubles + DELIVERY_TARIFF.perKmRubles * billable),
+  };
+}
+
+function readLocalJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function createLocalDemoOrder(payload) {
+  const lines = payload.items.map(({ id, quantity }) => {
+    const product = byId.get(id);
+    if (!product || quantity > product.available) {
+      throw new Error("Изменилось наличие позиции «" + (product?.title ?? id) + "». Обновите корзину.");
+    }
+    return { id, title: product.title, unitPriceKopecks: product.priceKopecks, quantity };
+  });
+  const subtotal = lines.reduce((sum, line) => sum + line.unitPriceKopecks * line.quantity, 0);
+  const number = crypto.randomUUID().replaceAll("-", "").slice(0, 12).toUpperCase();
+  const order = {
+    number,
+    createdAt: new Date().toISOString(),
+    status: "new",
+    name: payload.name,
+    phone: payload.phone,
+    address: payload.address,
+    fulfillment: payload.fulfillment,
+    items: lines,
+    subtotalKopecks: subtotal,
+    distanceKm: null,
+    deliveryKopecks: payload.fulfillment === "pickup" ? 0 : null,
+    totalKopecks: payload.fulfillment === "pickup" ? subtotal : null,
+    nextStatuses: ["new", "confirmed", "cancelled"],
+  };
+  const existing = readLocalJson(DEMO_ORDERS_KEY, []);
+  localStorage.setItem(DEMO_ORDERS_KEY, JSON.stringify([order, ...existing]));
+  return { number, status: "new" };
+}
+
+async function submitOrder(payload) {
+  const response = await fetch(appUrl("api/orders"), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const contentType = response.headers.get("content-type") ?? "";
+  if (response.status === 404 || response.status === 405 || !contentType.includes("application/json")) {
+    return createLocalDemoOrder(payload);
+  }
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "Не удалось отправить заказ.");
+  return result;
+}
+
 function startCheckout() {
   $("#start-checkout").hidden = true;
   for (const controls of document.querySelectorAll(".cart-row .quantity")) controls.hidden = true;
@@ -398,11 +474,7 @@ function startCheckout() {
     for (const control of form.elements) control.disabled = true;
     submit.textContent = "Отправляем…";
     try {
-      const response = await fetch("/api/orders", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Не удалось отправить заказ.");
+      const result = await submitOrder(payload);
       browserCart.clear();
       persistCart();
       $("#cart-content").innerHTML = '<p class="order-result" role="status"><strong>Заказ № ' + escapeHTML(result.number) +
@@ -642,8 +714,9 @@ function setupDeliveryEstimate() {
   const form = $("#delivery-estimate");
   const result = $("#delivery-result");
   if (!form || !result) return;
-  fetch("/api/delivery").then((response) => {
-    if (!response.ok) throw new Error("Delivery unavailable");
+  fetch(appUrl("api/delivery")).then((response) => {
+    const contentType = response.headers.get("content-type") ?? "";
+    if (!response.ok || !contentType.includes("application/json")) throw new Error("Delivery unavailable");
     return response.json();
   }).then((tariff) => {
     $("#delivery-tariff").textContent = tariff.baseRubles + " ₽ + " + tariff.perKmRubles +
@@ -657,13 +730,18 @@ function setupDeliveryEstimate() {
     result.textContent = "Рассчитываем…";
     try {
       const query = new URLSearchParams({ distance: form.elements.distance.value });
-      const response = await fetch("/api/delivery?" + query);
-      const estimate = await response.json();
-      result.textContent = response.ok
-        ? "Ориентир: " + money(estimate.priceKopecks) + ". Итоговую сумму подтвердит менеджер."
-        : estimate.error;
-    } catch {
-      result.textContent = "Расчёт недоступен. Попробуйте ещё раз.";
+      const response = await fetch(appUrl("api/delivery?" + query));
+      const contentType = response.headers.get("content-type") ?? "";
+      let estimate;
+      if (response.status === 404 || response.status === 405 || !contentType.includes("application/json")) {
+        estimate = computeDelivery(form.elements.distance.value);
+      } else {
+        estimate = await response.json();
+        if (!response.ok) throw new Error(estimate.error);
+      }
+      result.textContent = "Ориентир: " + money(estimate.priceKopecks) + ". Итоговую сумму подтвердит менеджер.";
+    } catch (error) {
+      result.textContent = error.message || "Расчёт недоступен. Попробуйте ещё раз.";
     } finally {
       button.disabled = false;
     }
@@ -697,12 +775,24 @@ function setupCatalog() {
 async function initialize() {
   cartSheet = setupCartSheet();
   setupMotion();
-  const [catalogResponse, photoResponse] = await Promise.all([
-    fetch("/data/catalog.json", { cache: "no-store" }), fetch("/data/photos.json", { cache: "no-store" }),
+  const [catalogResponse, photoResponse, deliveryProbe] = await Promise.all([
+    fetch(appUrl("data/catalog.json"), { cache: "no-store" }),
+    fetch(appUrl("data/photos.json"), { cache: "no-store" }),
+    fetch(appUrl("api/delivery")).catch(() => null),
   ]);
   if (!catalogResponse.ok) throw new Error("Catalog HTTP " + catalogResponse.status);
   const payload = await catalogResponse.json();
   if (photoResponse.ok) photos = await photoResponse.json();
+  const isStaticHost = !deliveryProbe || deliveryProbe.status === 404 || deliveryProbe.status === 405 ||
+    !(deliveryProbe.headers.get("content-type") ?? "").includes("application/json");
+  if (isStaticHost) {
+    const productOverrides = readLocalJson(DEMO_CATALOG_KEY, {});
+    for (const item of payload.products) {
+      if (productOverrides[item.id]) Object.assign(item, productOverrides[item.id]);
+    }
+    const photoOverrides = readLocalJson(DEMO_PHOTO_KEY, {});
+    for (const [id, value] of Object.entries(photoOverrides)) photos[id] = value;
+  }
   const featuredRanks = new Map(featured.map((id, rank) => [id, rank]));
   catalog = payload.products.sort((a, b) => (featuredRanks.get(a.id) ?? 100) - (featuredRanks.get(b.id) ?? 100));
   byId = new Map(catalog.map((p) => [p.id, p]));

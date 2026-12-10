@@ -10,23 +10,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/fonts.css">
-  <link rel="stylesheet" href="/styles.css?v=2">
-  <script type="module" src="/app.js?v=2"></script>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script type="module" src="app.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#main-content">К основному содержимому</a>
 
   <div class="announcement">
     <span class="announcement__text">Самовывоз со склада</span>
-    <a href="/#delivery" class="announcement__link">Условия доставки и оплаты</a>
+    <a href="#delivery" class="announcement__link">Условия доставки и оплаты</a>
   </div>
 
   <header class="site-header" id="site-header">
     <div class="container header">
-      <a class="brand" href="/" aria-label="Маяк², главная">маяк<sup>2</sup></a>
+      <a class="brand" href="./" aria-label="Маяк², главная">маяк<sup>2</sup></a>
       <div class="header__right">
-        <a class="btn-header btn-catalog" href="/#catalog">
+        <a class="btn-header btn-catalog" href="#catalog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -35,7 +35,7 @@
           <span>Каталог</span>
         </a>
 
-        <form class="search-box" role="search" id="search-form" action="/#catalog">
+        <form class="search-box" role="search" id="search-form" action="#catalog">
           <label class="sr-only" for="search">Поиск по каталогу</label>
           <input id="search" name="q" type="search" placeholder="Поиск по названию, модели, характеристикам, коду товара">
           <button type="submit" class="search-submit" aria-label="Найти">
@@ -77,12 +77,12 @@
       <div class="hero__photos">
         <div class="hero__photo-frame">
           <div class="hero__photo-reveal" data-hero-photo="1">
-            <img src="/assets/kitchen.webp" alt="Кухонный интерьер со встроенным духовым шкафом и холодильником" width="310" height="232" fetchpriority="high">
+            <img src="assets/kitchen.webp" alt="Кухонный интерьер со встроенным духовым шкафом и холодильником" width="310" height="232" fetchpriority="high">
           </div>
         </div>
         <div class="hero__photo-frame">
           <div class="hero__photo-reveal" data-hero-photo="2">
-            <img src="/assets/hero-coffee.webp" alt="Автоматическая кофемашина на каменной столешнице кухни" width="310" height="232" fetchpriority="high">
+            <img src="assets/hero-coffee.webp" alt="Автоматическая кофемашина на каменной столешнице кухни" width="310" height="232" fetchpriority="high">
           </div>
         </div>
       </div>
@@ -227,9 +227,9 @@
       <div class="footer__meta">
         <span class="footer__copy" id="snapshot">Маяк² · Демоверсия каталога</span>
         <nav class="footer__links" aria-label="Ссылки в подвале">
-          <a href="/#catalog" class="footer__link">Каталог</a>
-          <a href="/#delivery" class="footer__link">Доставка и оплата</a>
-          <a href="/admin/" class="footer__link">Управление</a>
+          <a href="#catalog" class="footer__link">Каталог</a>
+          <a href="#delivery" class="footer__link">Доставка и оплата</a>
+          <a href="admin/" class="footer__link">Управление</a>
         </nav>
       </div>
 

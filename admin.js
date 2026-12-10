@@ -1,4 +1,17 @@
 const $ = (selector) => document.querySelector(selector);
+const APP_BASE = new URL("./", import.meta.url);
+const appUrl = (path) => new URL(String(path).replace(/^\//, ""), APP_BASE).href;
+const DELIVERY_TARIFF = { baseRubles: 500, perKmRubles: 35, maxKm: 50 };
+const STATES = {
+  new: ["new", "confirmed", "cancelled"],
+  confirmed: ["confirmed", "completed", "cancelled"],
+  completed: ["completed"],
+  cancelled: ["cancelled"],
+};
+const DEMO_CATALOG_KEY = "mayak2-demo-catalog-overrides";
+const DEMO_PHOTO_KEY = "mayak2-demo-photo-overrides";
+const DEMO_ORDERS_KEY = "mayak2-demo-orders";
+
 const sections = ["products", "import", "orders"];
 const statuses = { new: "Новый", confirmed: "Подтверждён", completed: "Выполнен", cancelled: "Отменён" };
 const formatMoney = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB", maximumFractionDigits: 2, minimumFractionDigits: 0 });
@@ -6,16 +19,116 @@ const dateTime = new Intl.DateTimeFormat("ru-RU", { dateStyle: "short", timeStyl
 let snapshot;
 let draft;
 let editor;
+let staticMode = false;
+
+class StaticHostingError extends Error {}
 
 const h = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 })[character]);
 const money = (value) => formatMoney.format(value / 100);
-const productURL = (code) => "/products/sku-" + encodeURIComponent(code) + "/";
+const productURL = (code) => appUrl("products/sku-" + encodeURIComponent(code) + "/");
 
 function photoURL(code) {
   const file = snapshot.photos[code]?.file;
-  return /^assets\/products\/[\w-]+\.webp$/.test(file ?? "") ? "/" + file : "";
+  if (typeof file === "string" && file.startsWith("data:image/")) return file;
+  return /^assets\/products\/[\w-]+\.webp$/.test(file ?? "") ? appUrl(file) : "";
+}
+
+function readLocalJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function seedDemoOrders(products) {
+  const existing = readLocalJson(DEMO_ORDERS_KEY, null);
+  if (Array.isArray(existing)) return existing;
+  const first = products[0] ?? { id: "4724", title: "Холодильник DoorCooling+ LG GC-B459SQSM", priceKopecks: 4300000 };
+  const second = products[1] ?? { id: "4799", title: "Холодильник Haier C2F636CXMVU1", priceKopecks: 3980000 };
+  const seeded = [
+    {
+      number: "DEMO84A19F02",
+      createdAt: new Date(Date.now() - 35 * 60 * 1000).toISOString(),
+      status: "new",
+      name: "Иван Петров",
+      phone: "+7 900 123-45-67",
+      address: "ул. Ленина, 42, кв. 15",
+      fulfillment: "delivery",
+      items: [{ id: first.id, title: first.title, unitPriceKopecks: first.priceKopecks, quantity: 1 }],
+      subtotalKopecks: first.priceKopecks,
+      distanceKm: null,
+      deliveryKopecks: null,
+      totalKopecks: null,
+      nextStatuses: STATES.new,
+    },
+    {
+      number: "DEMO73C05E11",
+      createdAt: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString(),
+      status: "confirmed",
+      name: "Ольга Смирнова",
+      phone: "+7 900 987-65-43",
+      address: "",
+      fulfillment: "pickup",
+      items: [{ id: second.id, title: second.title, unitPriceKopecks: second.priceKopecks, quantity: 1 }],
+      subtotalKopecks: second.priceKopecks,
+      distanceKm: null,
+      deliveryKopecks: 0,
+      totalKopecks: second.priceKopecks,
+      nextStatuses: STATES.confirmed,
+    },
+  ];
+  try {
+    localStorage.setItem(DEMO_ORDERS_KEY, JSON.stringify(seeded));
+  } catch {}
+  return seeded;
+}
+
+async function loadStaticSnapshot() {
+  const [catRes, photoRes] = await Promise.all([
+    fetch(appUrl("data/catalog.json"), { cache: "no-store" }),
+    fetch(appUrl("data/photos.json"), { cache: "no-store" }),
+  ]);
+  if (!catRes.ok) throw new Error("Не удалось загрузить каталог.");
+  const cat = await catRes.json();
+  const basePhotos = photoRes.ok ? await photoRes.json() : {};
+  const productOverrides = readLocalJson(DEMO_CATALOG_KEY, {});
+  const products = cat.products.map((item) => productOverrides[item.id] ? { ...item, ...productOverrides[item.id] } : item);
+  const photoOverrides = readLocalJson(DEMO_PHOTO_KEY, {});
+  const photos = { ...basePhotos, ...photoOverrides };
+  const orders = seedDemoOrders(products);
+  return {
+    products,
+    asOf: cat.asOf,
+    revision: "static-demo",
+    photos,
+    orders,
+    delivery: DELIVERY_TARIFF,
+  };
+}
+
+function resizePhotoToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Не удалось прочитать файл изображения."));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Загрузите корректное фото JPEG, PNG или WebP."));
+      img.onload = () => {
+        const scale = Math.min(1, 800 / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/webp", 0.85));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
 }
 
 function message(target, text, error = false) {
@@ -25,8 +138,12 @@ function message(target, text, error = false) {
 }
 
 async function api(path, options) {
-  const response = await fetch(path, { cache: "no-store", ...options });
+  const response = await fetch(appUrl(path), { cache: "no-store", ...options });
   if (response.status === 401 || response.status === 403) throw new Error("Проверьте доступ к админке и обновите страницу.");
+  const contentType = response.headers.get("content-type") ?? "";
+  if (response.status === 404 || response.status === 405 || !contentType.includes("application/json")) {
+    throw new StaticHostingError("Статический хостинг");
+  }
   const data = await response.json();
   if (!response.ok) throw new Error(data.error ?? "Не удалось выполнить запрос.");
   return data;
@@ -171,7 +288,14 @@ function renderOrders() {
 }
 
 async function refreshData() {
-  snapshot = await api("/api/admin/snapshot");
+  try {
+    snapshot = await api("api/admin/snapshot");
+    staticMode = false;
+  } catch (error) {
+    if (!(error instanceof StaticHostingError)) throw error;
+    staticMode = true;
+    snapshot = await loadStaticSnapshot();
+  }
   renderProducts();
   renderOrders();
   const { baseRubles, perKmRubles, maxKm } = snapshot.delivery;
@@ -182,7 +306,11 @@ async function refreshData() {
 async function refreshWithFeedback() {
   try {
     await refreshData();
-    message($("#admin-feedback"), "");
+    message(
+      $("#admin-feedback"),
+      staticMode ? "Демо-режим (GitHub Pages): правки карточек и статусы заказов сохраняются локально в вашем браузере." : "",
+      false
+    );
   } catch (error) {
     message($("#admin-feedback"), error.message, true);
   }
@@ -203,10 +331,22 @@ $("#editor-form").addEventListener("submit", async (event) => {
   const { title, price, available, incoming, details } = form.elements;
   submit.disabled = true;
   try {
-    await postJson("/api/admin/product?" + new URLSearchParams({ sku: current.id }), {
-      revision: current.revision, title: title.value, details: details.value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean),
-      priceKopecks: Math.round(price.valueAsNumber * 100), available: available.valueAsNumber, incoming: incoming.valueAsNumber,
-    });
+    const patch = {
+      title: title.value.trim(),
+      details: details.value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean),
+      priceKopecks: Math.round(price.valueAsNumber * 100),
+      available: available.valueAsNumber,
+      incoming: incoming.valueAsNumber,
+    };
+    if (staticMode) {
+      const overrides = readLocalJson(DEMO_CATALOG_KEY, {});
+      overrides[current.id] = patch;
+      localStorage.setItem(DEMO_CATALOG_KEY, JSON.stringify(overrides));
+    } else {
+      await postJson("api/admin/product?" + new URLSearchParams({ sku: current.id }), {
+        revision: current.revision, ...patch,
+      });
+    }
     await refreshData();
     if (editor === current) {
       editor.revision = snapshot.revision;
@@ -228,7 +368,14 @@ $("#photo-form").addEventListener("submit", async (event) => {
   if (!file || button.disabled) return;
   button.disabled = true;
   try {
-    const result = await api("/api/admin/photo?" + new URLSearchParams({ sku: current.id }), { method: "POST", body: file });
+    const result = staticMode
+      ? { file: await resizePhotoToDataUrl(file) }
+      : await api("api/admin/photo?" + new URLSearchParams({ sku: current.id }), { method: "POST", body: file });
+    if (staticMode) {
+      const overrides = readLocalJson(DEMO_PHOTO_KEY, {});
+      overrides[current.id] = { file: result.file };
+      localStorage.setItem(DEMO_PHOTO_KEY, JSON.stringify(overrides));
+    }
     snapshot.photos[current.id] = { file: result.file };
     renderProducts();
     if (editor === current) {
@@ -257,7 +404,10 @@ $("#import-form").addEventListener("submit", async (event) => {
   button.disabled = true;
   message($("#import-message"), "Читаем прайс…");
   try {
-    const report = await api("/api/admin/import", { method: "POST", body: file });
+    if (staticMode) {
+      throw new Error("Импорт .xls доступен в серверной версии (tools/serve.py или облачный Python-хостинг).");
+    }
+    const report = await api("api/admin/import", { method: "POST", body: file });
     if ($("#price-file").files[0] !== file) return;
     draft = { file, revision: report.revision };
     renderImport(report);
@@ -276,7 +426,7 @@ $("#publish-import").addEventListener("click", async (event) => {
   const { file, revision } = draft;
   const query = new URLSearchParams({ apply: "1", disableMissing: $("#disable-missing").checked ? "1" : "0" });
   try {
-    await api("/api/admin/import?" + query, { method: "POST", headers: { "X-Catalog-Revision": revision }, body: file });
+    await api("api/admin/import?" + query, { method: "POST", headers: { "X-Catalog-Revision": revision }, body: file });
     draft = undefined;
     $("#import-form").reset();
     $("#import-review").hidden = true;
@@ -298,9 +448,38 @@ $("#admin-orders").addEventListener("submit", async (event) => {
   const notice = form.nextElementSibling;
   try {
     const number = form.dataset.orderForm;
-    const updated = await postJson("/api/admin/order?" + new URLSearchParams({ number }), {
-      status: form.elements.status.value, distanceKm: form.elements.distance?.value ?? "",
-    });
+    const status = form.elements.status.value;
+    const rawDistance = form.elements.distance?.value ?? "";
+    let updated;
+    if (staticMode) {
+      const orders = readLocalJson(DEMO_ORDERS_KEY, []);
+      const idx = orders.findIndex((o) => o.number === number);
+      if (idx === -1) throw new Error("Заказ не найден.");
+      const order = { ...orders[idx] };
+      if (order.fulfillment === "delivery") {
+        if (rawDistance === "" && (status === "confirmed" || status === "completed")) {
+          throw new Error("Укажите расстояние для подтверждения доставки.");
+        }
+        if (rawDistance !== "") {
+          const km = Number(String(rawDistance).trim().replace(",", "."));
+          if (!Number.isFinite(km) || km < 0 || km > DELIVERY_TARIFF.maxKm) {
+            throw new Error("Расстояние должно быть от 0 до " + DELIVERY_TARIFF.maxKm + " км.");
+          }
+          order.distanceKm = km;
+          order.deliveryKopecks = 100 * (DELIVERY_TARIFF.baseRubles + DELIVERY_TARIFF.perKmRubles * Math.ceil(km));
+          order.totalKopecks = order.subtotalKopecks + order.deliveryKopecks;
+        }
+      }
+      order.status = status;
+      order.nextStatuses = STATES[status];
+      orders[idx] = order;
+      localStorage.setItem(DEMO_ORDERS_KEY, JSON.stringify(orders));
+      updated = order;
+    } else {
+      updated = await postJson("api/admin/order?" + new URLSearchParams({ number }), {
+        status, distanceKm: rawDistance,
+      });
+    }
     snapshot.orders = snapshot.orders.map((order) => order.number === number ? updated : order);
     renderOrders();
     const current = [...$("#admin-orders").querySelectorAll("[data-order]")].find((row) => row.dataset.order === number);

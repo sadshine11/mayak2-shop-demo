@@ -38,18 +38,18 @@ def read_data(filename, root):
     return json.loads((root / "data" / filename).read_text(encoding="utf-8"))
 
 
-def product_content(product, photos, root):
+def product_content(product, photos, root, base_prefix="/"):
     title = escape(product["title"])
     code = escape(product["id"])
     photo = photos.get(product["id"], {}).get("file", "")
     if PHOTO_PATH.fullmatch(photo) and (root / photo).is_file():
-        picture = f'<img src="/{escape(photo)}" alt="{title}" fetchpriority="high">'
+        picture = f'<img src="{base_prefix}{escape(photo)}" alt="{title}" fetchpriority="high">'
     else:
         picture = ('<div class="image-empty"><span class="icon" aria-hidden="true">inventory_2</span>'
                    '<span>Фото готовится</span></div>')
 
     category = product["subcategory"][0] if product["subcategory"] else "Товары категории"
-    category_url = "/?" + urlencode({"category": product["category"]}) + "#catalog"
+    category_url = f"{base_prefix}?" + urlencode({"category": product["category"]}) + "#catalog"
     details = ""
     if product["details"]:
         items = "".join(f"<li>{escape(detail)}</li>" for detail in product["details"])
@@ -74,6 +74,7 @@ def product_content(product, photos, root):
 
     template = Template((ROOT / "tools" / "product.html").read_text(encoding="utf-8"))
     return template.substitute(
+        base=base_prefix,
         title=title, code=code, picture=picture, category=escape(category),
         category_url=escape(category_url), details=details, stock=stock,
         stock_badge_class=stock_badge_class, price=price,
@@ -274,6 +275,10 @@ class ShopHandler(SimpleHTTPRequestHandler):
         before = re.sub(r'<meta name="description" content="[^"]*">', lambda _: (
             f'<meta name="description" content="{escape(title)}. Каталог бытовой техники Маяк².">'
         ), before, count=1)
+        for asset in ("assets/fonts.css", "styles.css", "app.js"):
+            before = before.replace(f'href="{asset}', f'href="/{asset}').replace(f'src="{asset}', f'src="/{asset}')
+        before = before.replace('href="./"', 'href="/"').replace('href="#', 'href="/#').replace('action="#', 'action="/#')
+        after = after.replace('href="#', 'href="/#').replace('href="admin/"', 'href="/admin/"')
         response = (before + main + after).encode("utf-8")
         return self.response_body(response, status, "text/html; charset=utf-8")
 
