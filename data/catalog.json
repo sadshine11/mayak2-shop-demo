@@ -1,0 +1,1738 @@
+{
+  "asOf": "2026-11-24",
+  "products": [
+    {
+      "id": "4724",
+      "category": "large",
+      "subcategory": [
+        "Холодильники"
+      ],
+      "title": "Холодильник DoorCooling+ LG GC-B459SQSM",
+      "details": [
+        "Белый",
+        "NoFrost",
+        "186 см",
+        "Дисплей",
+        "Инверторный"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 4300000
+    },
+    {
+      "id": "4799",
+      "category": "large",
+      "subcategory": [
+        "Холодильники"
+      ],
+      "title": "Холодильник Haier C2F636CXMVU1",
+      "details": [
+        "NoFrost",
+        "192 см",
+        "Дисплей",
+        "Серебро",
+        "Зона свежести"
+      ],
+      "available": 5,
+      "incoming": 0,
+      "priceKopecks": 3980000
+    },
+    {
+      "id": "4708",
+      "category": "large",
+      "subcategory": [
+        "Холодильники"
+      ],
+      "title": "Холодильник с морозильной камерой indesit TT 85 A",
+      "details": [
+        "Белый",
+        "85 см",
+        "120 л"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 1385000
+    },
+    {
+      "id": "0682",
+      "category": "large",
+      "subcategory": [
+        "Холодильники"
+      ],
+      "title": "Холодильник с морозильной камерой Бирюса 108",
+      "details": [
+        "85 см",
+        "90 л",
+        "Белый"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 1325000
+    },
+    {
+      "id": "4825",
+      "category": "large",
+      "subcategory": [
+        "Морозильники",
+        "Камеры морозильные"
+      ],
+      "title": "Морозильная камера STiNOL STZ 175 F",
+      "details": [
+        "No Frost",
+        "Белая",
+        "175 см"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 2995000
+    },
+    {
+      "id": "4294",
+      "category": "large",
+      "subcategory": [
+        "Морозильники",
+        "Камеры морозильные"
+      ],
+      "title": "Морозильная камера Бирюса 6046SN",
+      "details": [
+        "NoFrost",
+        "145 см",
+        "160 л",
+        "Белая"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 2585000
+    },
+    {
+      "id": "4776",
+      "category": "large",
+      "subcategory": [
+        "Стиральные машины",
+        "Фронтальные стир. машины"
+      ],
+      "title": "Стиральная машина Haier HW60-BP12959ASE",
+      "details": [
+        "Серебристая",
+        "Инверторная",
+        "6 кг",
+        "1200 об/мин"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 2780000
+    },
+    {
+      "id": "4795",
+      "category": "large",
+      "subcategory": [
+        "Стиральные машины",
+        "Фронтальные стир. машины"
+      ],
+      "title": "Стиральная машина LG F2V5HS2S",
+      "details": [
+        "7 кг",
+        "1200 об.мин",
+        "46 см",
+        "Инверторная",
+        "Интеллектуальная система AI DD™"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 3895000
+    },
+    {
+      "id": "4789",
+      "category": "large",
+      "subcategory": [
+        "Стиральные машины",
+        "Фронтальные стир. машины"
+      ],
+      "title": "Стиральная машина Samsung WW90DG6U34LELP",
+      "details": [
+        "9 кг",
+        "1400 об.мин",
+        "Глубина 59,5 см",
+        "Инверторная",
+        "Пар",
+        "Eco Bubble™"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 4095000
+    },
+    {
+      "id": "4603",
+      "category": "large",
+      "subcategory": [
+        "Стиральные машины",
+        "Фронтальные стир. машины"
+      ],
+      "title": "Стиральная машина Бирюса WM-SC1214/15 S",
+      "details": [
+        "12 кг",
+        "1400 об.мин",
+        "59,5 см",
+        "Инверторная прямой привод",
+        "Функция пара",
+        "Ультрафиолет",
+        "Самоочистка"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 3965000
+    },
+    {
+      "id": "4798",
+      "category": "large",
+      "subcategory": [
+        "Сушильные машины"
+      ],
+      "title": "Сушильная машина с тепловым насосом Gorenje D2HNE7EW/C",
+      "details": [
+        "7 кг",
+        "51 см",
+        "Белая",
+        "Дисплей"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 3250000
+    },
+    {
+      "id": "4744",
+      "category": "large",
+      "subcategory": [
+        "Плиты кухонные"
+      ],
+      "title": "Плита электрическая 60 см Darina 1D 1404W",
+      "details": [
+        "Белая",
+        "Съемная дверца"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 1695000
+    },
+    {
+      "id": "4697",
+      "category": "large",
+      "subcategory": [
+        "Плиты кухонные"
+      ],
+      "title": "Плита электрическая стеклокерамическая 50 см Gorenje GEC5C40XAOT",
+      "details": [
+        "Серебристый",
+        "Конвекция",
+        "Гриль",
+        "Дисплей"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 4350000
+    },
+    {
+      "id": "4490",
+      "category": "large",
+      "subcategory": [
+        "Плиты кухонные"
+      ],
+      "title": "Плита электрическая стеклокерамическая (50 см) Gorenje GECS5C70XPA",
+      "details": [
+        "Серебро",
+        "Утапливаемые ручки",
+        "Доводчик дверцы",
+        "3 Стекла",
+        "Режим AirFry (Аэрогриль)",
+        "Функция пара"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 5395000
+    },
+    {
+      "id": "4808",
+      "category": "large",
+      "subcategory": [
+        "Плиты кухонные"
+      ],
+      "title": "Плита электрическая стеклокерамическая 50 см Midea MFO-M4E20T4E(WH)",
+      "details": [
+        "Белая",
+        "Таймер",
+        "Подсветка"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 2250000
+    },
+    {
+      "id": "4384",
+      "category": "large",
+      "subcategory": [
+        "Вытяжки"
+      ],
+      "title": "Вытяжка наклонная Faber Beryl WH A60",
+      "details": [
+        "700 м³"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 720000
+    },
+    {
+      "id": "3916",
+      "category": "small",
+      "subcategory": [
+        "Пылесосы"
+      ],
+      "title": "Пылесос LG VK69662N",
+      "details": [],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 485000
+    },
+    {
+      "id": "4470",
+      "category": "small",
+      "subcategory": [
+        "Пылесосы"
+      ],
+      "title": "Пылесос с контейнером для пыли Samsung VC3100 (VC18M31A0HP/EV) с турбиной Anti-Tangle",
+      "details": [],
+      "available": 5,
+      "incoming": 0,
+      "priceKopecks": 700000
+    },
+    {
+      "id": "4447",
+      "category": "small",
+      "subcategory": [
+        "Пылесосы",
+        "Пылесосы роботы"
+      ],
+      "title": "Робот-пылесос Xiaomi Robot Vacuum S12 EU Белый",
+      "details": [
+        "Лазерный луч (Lidar)",
+        "Сухая",
+        "Влажная"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 1310000
+    },
+    {
+      "id": "3200",
+      "category": "small",
+      "subcategory": [
+        "Мультиварки"
+      ],
+      "title": "Мультиварка Moulinex Fuzzy Logic MK707832",
+      "details": [],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 555000
+    },
+    {
+      "id": "4394",
+      "category": "small",
+      "subcategory": [
+        "Мультиварки",
+        "Мультиварки-скороварки"
+      ],
+      "title": "Мультиварка-Скороварка Rombica MC-0002",
+      "details": [],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 495000
+    },
+    {
+      "id": "4115",
+      "category": "small",
+      "subcategory": [
+        "Парогенираторы"
+      ],
+      "title": "Парогенератор Braun CareStyle 3 Pro iS3157BL",
+      "details": [
+        "Автоотключение",
+        "2400 Вт",
+        "6,8 бар",
+        "Паровой удар 460 г/мин"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 1260000
+    },
+    {
+      "id": "4291",
+      "category": "small",
+      "subcategory": [
+        "Хлебопечки"
+      ],
+      "title": "Хлебопечь Moulinex Pain Tresors OW250132",
+      "details": [],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 985000
+    },
+    {
+      "id": "3196",
+      "category": "small",
+      "subcategory": [
+        "Электрогрили"
+      ],
+      "title": "Электро-Гриль Tefal Optigrill+ GC712D34",
+      "details": [],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 1095000
+    },
+    {
+      "id": "4626",
+      "category": "small",
+      "subcategory": [
+        "Электрогрили"
+      ],
+      "title": "Электро-Гриль Tefal Optigrill+ GC716D12 с насадкой для вафель + половник",
+      "details": [],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 1335000
+    },
+    {
+      "id": "3833",
+      "category": "small",
+      "subcategory": [
+        "Электрогрили"
+      ],
+      "title": "Электро-Гриль Tefal Optigrill+ XL GC722D34",
+      "details": [],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 1395000
+    },
+    {
+      "id": "4458",
+      "category": "small",
+      "subcategory": [
+        "Кухонные машины, комбайны"
+      ],
+      "title": "Кухонная машина Kenwood Chef KVC3100S",
+      "details": [],
+      "available": 4,
+      "incoming": 0,
+      "priceKopecks": 1470000
+    },
+    {
+      "id": "4546",
+      "category": "small",
+      "subcategory": [
+        "Кухонные машины, комбайны"
+      ],
+      "title": "Кухонная машина Kenwood KVC65.001WH Titanium Chef Baker",
+      "details": [
+        "Встроеные весы"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 2605000
+    },
+    {
+      "id": "3827",
+      "category": "built-in",
+      "subcategory": [
+        "Духовые шкафы электрические"
+      ],
+      "title": "Электрический духовой шкаф Candy COS625XLS",
+      "details": [
+        "Доводчик дверцы",
+        "Конвекция",
+        "Функция пара",
+        "Гриль"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 2350000
+    },
+    {
+      "id": "4373",
+      "category": "built-in",
+      "subcategory": [
+        "Духовые шкафы электрические"
+      ],
+      "title": "Электрический духовой шкаф Candy COS625XL",
+      "details": [
+        "Конвекция",
+        "Функция пара",
+        "Гриль"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 2200000
+    },
+    {
+      "id": "4848",
+      "category": "built-in",
+      "subcategory": [
+        "Духовые шкафы электрические"
+      ],
+      "title": "Электрический духовой шкаф Gorenje BOS6747A05DG",
+      "details": [
+        "Черная",
+        "77 литров",
+        "Доводчик дверцы",
+        "Телескопы",
+        "Пиролизная очистка",
+        "Функция пара"
+      ],
+      "available": 11,
+      "incoming": 0,
+      "priceKopecks": 4399000
+    },
+    {
+      "id": "4414",
+      "category": "built-in",
+      "subcategory": [
+        "Духовые шкафы электрические"
+      ],
+      "title": "Электрический духовой шкаф Haier HOQ-F5AABX",
+      "details": [
+        "Черный",
+        "3 стекла",
+        "72 литра",
+        "Съемная дверца",
+        "Сенсорное управление",
+        "Очистка паром",
+        "Режим аэрогриля AirFry"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 3395000
+    },
+    {
+      "id": "4377",
+      "category": "built-in",
+      "subcategory": [
+        "Духовые шкафы электрические"
+      ],
+      "title": "Электрический духовой шкаф Haier HOQ-P16AN5SX",
+      "details": [
+        "Серия iCook5 PRO",
+        "Черный",
+        "72 л",
+        "Съемная дверца",
+        "Доводчик дверцы",
+        "Телескопы",
+        "Сенсорное управление",
+        "Термо-щуп",
+        "Функция пара"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 4000000
+    },
+    {
+      "id": "4376",
+      "category": "built-in",
+      "subcategory": [
+        "Духовые шкафы электрические"
+      ],
+      "title": "Электрический духовой шкаф Haier HOX-FP3ABX",
+      "details": [
+        "Черный",
+        "72 л",
+        "Сенсорное управление",
+        "3 Стекла",
+        "Телескопы",
+        "Съемная дверца",
+        "Режим аэрогриля AirFry"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 3500000
+    },
+    {
+      "id": "4820",
+      "category": "built-in",
+      "subcategory": [
+        "Духовые шкафы электрические"
+      ],
+      "title": "Электрический духовой шкаф Kuppersberg HF 608 W",
+      "details": [
+        "Белый",
+        "80 л",
+        "Конвекция",
+        "Гриль",
+        "Очистка паром"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 3400000
+    },
+    {
+      "id": "4802",
+      "category": "built-in",
+      "subcategory": [
+        "Духовые шкафы электрические"
+      ],
+      "title": "Электрический духовой шкаф Midea MO817105MGB",
+      "details": [
+        "Черный",
+        "72 л",
+        "Функция СВЧ",
+        "Очистка паром",
+        "Аэрогриль"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 6195000
+    },
+    {
+      "id": "4842",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели электрические"
+      ],
+      "title": "Электрическая варочная панель Gorenje ECS646BXE",
+      "details": [
+        "Рамка",
+        "4 конфорки с расширением",
+        "Автоотключение",
+        "Таймер"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 2185000
+    },
+    {
+      "id": "3577",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели электрические"
+      ],
+      "title": "Электрическая варочная панель Hansa BHC331047",
+      "details": [],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 696300
+    },
+    {
+      "id": "4595",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели электрические"
+      ],
+      "title": "Электрическая варочная панель Hansa BHC63313",
+      "details": [],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 895000
+    },
+    {
+      "id": "4659",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели электрические"
+      ],
+      "title": "Электрическая варочная панель Krona ZAUBER 60 BL 1DZTK",
+      "details": [],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 1130000
+    },
+    {
+      "id": "4463",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели электрические"
+      ],
+      "title": "Электрическая варочная панель Krona ZAUBER 60 BL TK",
+      "details": [],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 1120000
+    },
+    {
+      "id": "3824",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели электрические"
+      ],
+      "title": "Электрическая варочная панель Kuppersberg ECS 321",
+      "details": [],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 570000
+    },
+    {
+      "id": "4504",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели электрические"
+      ],
+      "title": "Электрическая варочная панель Maunfeld CVCE292BK",
+      "details": [],
+      "available": 3,
+      "incoming": 0,
+      "priceKopecks": 485000
+    },
+    {
+      "id": "4466",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели электрические"
+      ],
+      "title": "Электрическая варочная панель Midea MCH32101",
+      "details": [],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 750000
+    },
+    {
+      "id": "4453",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели электрические"
+      ],
+      "title": "Электрическая варочная панель Midea MCH32203",
+      "details": [],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 760000
+    },
+    {
+      "id": "4454",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели электрические"
+      ],
+      "title": "Электрическая варочная панель Schaub Lorenz SLK СY 30 T5",
+      "details": [],
+      "available": 5,
+      "incoming": 0,
+      "priceKopecks": 485000
+    },
+    {
+      "id": "4823",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели индукционные"
+      ],
+      "title": "Индукционная варочная панель Electrolux CiR60433",
+      "details": [
+        "Мощность подключения 7200 Вт",
+        "Автоотключение",
+        "Функция Booster",
+        "Функция Hob2Hood"
+      ],
+      "available": 4,
+      "incoming": 0,
+      "priceKopecks": 3500000
+    },
+    {
+      "id": "4839",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели индукционные"
+      ],
+      "title": "Индукционная варочная панель Electrolux EIS82453",
+      "details": [
+        "Германия",
+        "7200 Вт",
+        "Автоотключение",
+        "Автоматика закипания",
+        "Функция Booster"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 6080000
+    },
+    {
+      "id": "4824",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели индукционные"
+      ],
+      "title": "Индукционная варочная панель Electrolux EiT60443X",
+      "details": [
+        "Мощность подключения 7200 Вт",
+        "Автоотключение",
+        "Функция Booster",
+        "Функция Hob2Hood"
+      ],
+      "available": 3,
+      "incoming": 0,
+      "priceKopecks": 3700000
+    },
+    {
+      "id": "4840",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели индукционные"
+      ],
+      "title": "Индукционная варочная панель Electrolux KiV84550i",
+      "details": [
+        "Германия",
+        "7200 Вт",
+        "Автоотключение",
+        "Автоматика закипания",
+        "Функция Booster"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 6395000
+    },
+    {
+      "id": "4780",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели индукционные"
+      ],
+      "title": "Индукционная варочная панель Electrolux lit30231c",
+      "details": [
+        "Автоотключение",
+        "Авто-приготовление",
+        "Функция Booster"
+      ],
+      "available": 3,
+      "incoming": 0,
+      "priceKopecks": 2350000
+    },
+    {
+      "id": "4539",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели индукционные"
+      ],
+      "title": "Индукционная варочная панель Gorenje GI3201BC",
+      "details": [
+        "Словения",
+        "7кВт",
+        "Автоотключение",
+        "Функция Booster"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 1600000
+    },
+    {
+      "id": "4768",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели индукционные"
+      ],
+      "title": "Индукционная варочная панель Gorenje iSC646BSC",
+      "details": [
+        "Индукционный мост",
+        "Автоотключение",
+        "Авто-приготовление",
+        "Слайдер"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 3190000
+    },
+    {
+      "id": "4385",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели индукционные"
+      ],
+      "title": "Индукционная варочная панель Haier HHX-Y64SFFVB",
+      "details": [
+        "7кВт",
+        "Индукционный мост",
+        "Автоотключение",
+        "Функция Booster"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 2800000
+    },
+    {
+      "id": "4509",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели индукционные"
+      ],
+      "title": "Индукционная варочная панель Krona REMO 30 BL",
+      "details": [],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 700000
+    },
+    {
+      "id": "4311",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели индукционные"
+      ],
+      "title": "Индукционная варочная панель Krona REMO 60 BL",
+      "details": [
+        "Ченая",
+        "Автоотключение",
+        "Сенсорное - Touch Control"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 1210000
+    },
+    {
+      "id": "2745",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели индукционные"
+      ],
+      "title": "Индукционная варочная панель Kuppersberg ICS 604",
+      "details": [
+        "Ченая",
+        "Слайдерное",
+        "Автоотключение",
+        "Функция Booster",
+        "Керамика Kanger"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 1475000
+    },
+    {
+      "id": "4569",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели индукционные"
+      ],
+      "title": "Индукционная варочная панель Kuppersberg ICS 617",
+      "details": [
+        "Индукционный мост",
+        "Автоотключение",
+        "Функция Booster",
+        "Керамика Kanger"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 1495000
+    },
+    {
+      "id": "4578",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели индукционные"
+      ],
+      "title": "Индукционная варочная панель Monsher MHI 3011",
+      "details": [
+        "Индукционный мост",
+        "Автоотключение",
+        "Функция Booster",
+        "Керамика Kanger"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 650000
+    },
+    {
+      "id": "4665",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели индукционные"
+      ],
+      "title": "Индукционная варочная панель Tasker Ti-200",
+      "details": [
+        "Индукционный мост",
+        "Автоотключение",
+        "Функция Booster",
+        "3500 Вт"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 800000
+    },
+    {
+      "id": "4705",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели газовые"
+      ],
+      "title": "Газовая варочная панель AKPO PGA 604 FGC WH",
+      "details": [
+        "Белая",
+        "Стекло",
+        "Решетка чугунная",
+        "WOK-Конфорка",
+        "Авто-поджиг",
+        "Газ-контроль"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 800000
+    },
+    {
+      "id": "4696",
+      "category": "built-in",
+      "subcategory": [
+        "Панели варочные",
+        "Панели газовые"
+      ],
+      "title": "Газовая варочная панель Haier HHX-G64CWW",
+      "details": [
+        "Белая",
+        "Стекло",
+        "Решетка чугунная",
+        "WOK-Конфорка",
+        "Авто-поджиг",
+        "Газ-контроль"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 1560000
+    },
+    {
+      "id": "4761",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые холодильники"
+      ],
+      "title": "Встраиваемый холодильник Atlant XM 4319-101",
+      "details": [
+        "178,5 см",
+        "254 л",
+        "Зона свежести",
+        "Складная полка",
+        "Антибактериальная защита"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 3700000
+    },
+    {
+      "id": "4619",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые холодильники"
+      ],
+      "title": "Встраиваемый холодильник Atlant ХМ 4307-000",
+      "details": [
+        "177 см",
+        "248 л",
+        "Антибактериальная защита"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 3600000
+    },
+    {
+      "id": "4627",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые холодильники"
+      ],
+      "title": "Встраиваемый холодильник Beko BCHA2752S No Frost",
+      "details": [
+        "177,5 см",
+        "262 л",
+        "Антибактериальный уплотнитель"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 3800000
+    },
+    {
+      "id": "4618",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые холодильники"
+      ],
+      "title": "Встраиваемый холодильник Liebherr ICSe 5103-22 001",
+      "details": [
+        "Инверторный",
+        "177 см",
+        "262 л",
+        "Дисплей",
+        "Режим Отпуск",
+        "Антибактериальная защита"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 6800000
+    },
+    {
+      "id": "4847",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые холодильники"
+      ],
+      "title": "Встраиваемый холодильник без морозильника Maunfeld MBL 177SW",
+      "details": [
+        "177 см",
+        "316 л",
+        "Антибактериальное покрытие"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 4499000
+    },
+    {
+      "id": "4830",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые посудомоечные машины"
+      ],
+      "title": "Встраиваемая посудомоечная машина 45 см Candy NOVA CI 1A7E1AA-08",
+      "details": [
+        "Автооткрывание",
+        "11 Комплектов",
+        "Дисплей",
+        "3 уровня"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 2760000
+    },
+    {
+      "id": "4530",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые посудомоечные машины"
+      ],
+      "title": "Встраиваемая посудомоечная машина 45 см Gorenje GV520D17S",
+      "details": [
+        "Автооткрывание",
+        "10 комплектов",
+        "3 Уровня"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 2975000
+    },
+    {
+      "id": "4531",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые посудомоечные машины"
+      ],
+      "title": "Встраиваемая посудомоечная машина 45 см Gorenje GV520E11",
+      "details": [
+        "11 комплектов",
+        "3 Уровня",
+        "Aqua Stop"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 2800000
+    },
+    {
+      "id": "4536",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые посудомоечные машины"
+      ],
+      "title": "Встраиваемая посудомоечная машина 45 см Gorenje GV573C11",
+      "details": [
+        "Инверторная",
+        "Автооткрывание",
+        "10 Компл."
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 3900000
+    },
+    {
+      "id": "4088",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые посудомоечные машины"
+      ],
+      "title": "Встраиваемая посудомоечная машина 45 см Haier HDWE9-394RU",
+      "details": [
+        "9 комплектов",
+        "Авто-открывание AirDry",
+        "Защита от протечек"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 2250000
+    },
+    {
+      "id": "4812",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые посудомоечные машины"
+      ],
+      "title": "Встраиваемая посудомоечная машина 60 см Candy Rapido CI 3C9F0A-08",
+      "details": [
+        "Инверторная",
+        "Автооткрывание",
+        "13 Комплектов",
+        "Дисплей",
+        "2 Корзины"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 2765000
+    },
+    {
+      "id": "4770",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые микроволновые печи"
+      ],
+      "title": "Встраиваемая микроволновая печь Gorenje BMX201AG1BG",
+      "details": [
+        "Черная",
+        "20 л",
+        "800 Вт",
+        "Стекло",
+        "Гриль"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 2395000
+    },
+    {
+      "id": "3572",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые микроволновые печи"
+      ],
+      "title": "Встраиваемая микроволновая печь Samsung MS20A7013AB",
+      "details": [
+        "20 л"
+      ],
+      "available": 7,
+      "incoming": 0,
+      "priceKopecks": 1700000
+    },
+    {
+      "id": "4077",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые микроволновые печи"
+      ],
+      "title": "Встраиваемая микроволновая печь Samsung MS20A7013AT",
+      "details": [
+        "20 л"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 1470000
+    },
+    {
+      "id": "3598",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые микроволновые печи"
+      ],
+      "title": "Встраиваемая микроволновая печь Samsung MS23A7013AB /23 л",
+      "details": [],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 1700000
+    },
+    {
+      "id": "4128",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые микроволновые печи"
+      ],
+      "title": "Встраиваемая микроволновая печь Samsung MS23A7118AK",
+      "details": [
+        "Стекло",
+        "Сенсорная",
+        "23 л"
+      ],
+      "available": 5,
+      "incoming": 0,
+      "priceKopecks": 2000000
+    },
+    {
+      "id": "3429",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые вытяжки"
+      ],
+      "title": "Вытяжка встраиваемая KRONAsteel Kamilla slim 500 inox",
+      "details": [
+        "Нержавеющая сталь",
+        "3 скорости",
+        "Отвод-Рециркуляция",
+        "400 м3/ч"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 385000
+    },
+    {
+      "id": "4833",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые вытяжки"
+      ],
+      "title": "Вытяжка полностью встраиваемая 60 см Libhof LB-3160 black",
+      "details": [
+        "Черный",
+        "Стекло",
+        "до 37 м²",
+        "1000 м³/ч",
+        "3 Скорости",
+        "Сенсорное-Жестами"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 1050000
+    },
+    {
+      "id": "4832",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые вытяжки"
+      ],
+      "title": "Вытяжка полностью встраиваемая Maunfeld TRAPEZE 601GG WHITE",
+      "details": [
+        "Белый",
+        "60 см",
+        "Стекло",
+        "3 скорости",
+        "1150 м³/ч",
+        "Кнопочное"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 1065000
+    },
+    {
+      "id": "4520",
+      "category": "built-in",
+      "subcategory": [
+        "Встраиваемые вытяжки"
+      ],
+      "title": "Вытяжка полностью встраиваемая Oasis UM-50BG",
+      "details": [
+        "Черный",
+        "Стекло",
+        "3 скорости",
+        "1000 м³/ч",
+        "Отвод-Рециркуляция"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 790000
+    },
+    {
+      "id": "4766",
+      "category": "care",
+      "subcategory": [
+        "Электробритвы"
+      ],
+      "title": "Бритва электрическая (электробритва) Philips X3021/00 (Индонезия)",
+      "details": [],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 340000
+    },
+    {
+      "id": "4555",
+      "category": "coffee",
+      "subcategory": [],
+      "title": "Кофемашина DeLonghi ETAM29.510.B",
+      "details": [],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 3000000
+    },
+    {
+      "id": "4826",
+      "category": "tv",
+      "subcategory": [
+        "Телевизоры"
+      ],
+      "title": "LED Телевизор LG 65NANO81A6A",
+      "details": [
+        "4K Ultra HD",
+        "Smart TV",
+        "Пульт Magic Remote",
+        "Умный дом - LG ThinQ"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 5785000
+    },
+    {
+      "id": "4815",
+      "category": "tv",
+      "subcategory": [
+        "Телевизоры"
+      ],
+      "title": "LED Телевизор Samsung UE32H5000FUXRU",
+      "details": [
+        "HD",
+        "Smart TV",
+        "Wi-Fi",
+        "Bluetooth"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 1795000
+    },
+    {
+      "id": "4159",
+      "category": "tv",
+      "subcategory": [
+        "Телевизоры"
+      ],
+      "title": "LED Телевизор Samsung UE32T5300AUXCE",
+      "details": [
+        "Full HD",
+        "Smart TV"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 1850000
+    },
+    {
+      "id": "4818",
+      "category": "tv",
+      "subcategory": [
+        "Телевизоры"
+      ],
+      "title": "QLED Телевизор Hisense 55E7S PRO",
+      "details": [
+        "Ultra HD 4K",
+        "144 Гц",
+        "Smart TV",
+        "Wi-Fi",
+        "Bluetooth"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 4795000
+    },
+    {
+      "id": "4816",
+      "category": "tv",
+      "subcategory": [
+        "Телевизоры"
+      ],
+      "title": "QLED Телевизор Hisense 65E7S PRO",
+      "details": [
+        "Ultra HD 4K",
+        "144 Гц",
+        "Smart TV",
+        "Wi-Fi",
+        "Bluetooth"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 6495000
+    },
+    {
+      "id": "4819",
+      "category": "tv",
+      "subcategory": [
+        "Телевизоры"
+      ],
+      "title": "QLED Телевизор TCL 55A400",
+      "details": [
+        "Ultra HD 4K",
+        "144 Гц",
+        "Smart TV",
+        "Wi-Fi",
+        "HDR"
+      ],
+      "available": 3,
+      "incoming": 0,
+      "priceKopecks": 5195000
+    },
+    {
+      "id": "4843",
+      "category": "tv",
+      "subcategory": [
+        "Телевизоры"
+      ],
+      "title": "QLED Телевизор TCL 55C6K",
+      "details": [
+        "Ultra HD 4K",
+        "144 Гц",
+        "Smart TV",
+        "Wi-Fi",
+        "HDR"
+      ],
+      "available": 3,
+      "incoming": 0,
+      "priceKopecks": 5899000
+    },
+    {
+      "id": "4845",
+      "category": "tv",
+      "subcategory": [
+        "Телевизоры"
+      ],
+      "title": "QLED Телевизор TCL 65P7K",
+      "details": [
+        "Ultra HD 4K",
+        "60 Гц - DLG 120 Гц",
+        "Smart TV",
+        "Wi-Fi",
+        "HDR"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 5960000
+    },
+    {
+      "id": "4836",
+      "category": "tv",
+      "subcategory": [
+        "Телевизоры"
+      ],
+      "title": "QLED Телевизор TCL 75A400 Pro",
+      "details": [
+        "Ultra HD 4K",
+        "144 Гц",
+        "Smart TV",
+        "Игровой",
+        "ОЗУ 3 Гб, ПЗУ 32 Гб",
+        "Голосовой помощник"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 11990000
+    },
+    {
+      "id": "4828",
+      "category": "tv",
+      "subcategory": [
+        "Телевизоры"
+      ],
+      "title": "QLED Телевизор TCL 75C6K",
+      "details": [
+        "Ultra HD 4K",
+        "144 Гц",
+        "Smart TV",
+        "Игровой",
+        "ОЗУ 3 Гб, ПЗУ 32 Гб",
+        "Голосовой помощник"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 10895000
+    },
+    {
+      "id": "4837",
+      "category": "tv",
+      "subcategory": [
+        "Телевизоры"
+      ],
+      "title": "QLED Телевизор TCL 85A400M",
+      "details": [
+        "Ultra HD 4K",
+        "144 Гц",
+        "Smart TV",
+        "Игровой",
+        "ОЗУ 3 Гб, ПЗУ 32 Гб",
+        "Голосовой помощник"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 13999000
+    },
+    {
+      "id": "4841",
+      "category": "tv",
+      "subcategory": [
+        "Телевизоры"
+      ],
+      "title": "QLED Телевизор TCL 85A400PRO",
+      "details": [
+        "Ultra HD 4K",
+        "144 Гц",
+        "Smart TV",
+        "Игровой",
+        "ОЗУ 3 Гб, ПЗУ 32 Гб",
+        "Голосовой помощник"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 14499000
+    },
+    {
+      "id": "4779",
+      "category": "climate",
+      "subcategory": [
+        "Кондиционеры (сплит-системы)"
+      ],
+      "title": "Кондиционер инверторный (сплит-система) до 25 м² LG S09EQR",
+      "details": [
+        "Белый",
+        "Таймер",
+        "Дисплей",
+        "Самодиагностика"
+      ],
+      "available": 4,
+      "incoming": 0,
+      "priceKopecks": 3450000
+    },
+    {
+      "id": "4831",
+      "category": "climate",
+      "subcategory": [
+        "Кондиционеры (сплит-системы)"
+      ],
+      "title": "Кондиционер инверторный (сплит-система) до 35 м² Electrolux Grace DC EACS/I-12HGRW/N8",
+      "details": [
+        "Белый",
+        "Таймер",
+        "Дисплей",
+        "Ионизация",
+        "Тепло-Холод",
+        "Ночной режим"
+      ],
+      "available": 2,
+      "incoming": 0,
+      "priceKopecks": 3295000
+    },
+    {
+      "id": "4596",
+      "category": "climate",
+      "subcategory": [
+        "Кондиционеры (сплит-системы)"
+      ],
+      "title": "Кондиционер (сплит-система) Rapid RAM-07HJ/N1_23Y",
+      "details": [
+        "Белый-Серый",
+        "Таймер",
+        "Дисплей",
+        "До 22 м²"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 1350000
+    },
+    {
+      "id": "4814",
+      "category": "climate",
+      "subcategory": [
+        "Водонагреватели"
+      ],
+      "title": "Водонагреватель накопительный Ariston PRO1 R 50 V PL",
+      "details": [
+        "Белый",
+        "50 Литров",
+        "1,5 кВт"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 796100
+    },
+    {
+      "id": "3728",
+      "category": "climate",
+      "subcategory": [
+        "Водонагреватели"
+      ],
+      "title": "Водонагреватель накопительный Electrolux EWH 30 Quantum Pro",
+      "details": [
+        "Белый",
+        "30 Литров",
+        "1,5 кВт"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 650000
+    },
+    {
+      "id": "4433",
+      "category": "climate",
+      "subcategory": [
+        "Водонагреватели"
+      ],
+      "title": "Водонагреватель накопительный Garanterm ES 30 V (Thermex)",
+      "details": [
+        "Белый",
+        "30 Литров",
+        "1,5 кВт"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 585000
+    },
+    {
+      "id": "4813",
+      "category": "climate",
+      "subcategory": [
+        "Водонагреватели"
+      ],
+      "title": "Водонагреватель накопительный Midea MWH-5015-RED",
+      "details": [
+        "Белый",
+        "Сухой ТЭН",
+        "50 Литров",
+        "1,5 кВт"
+      ],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 1050000
+    },
+    {
+      "id": "3312",
+      "category": "climate",
+      "subcategory": [
+        "Водонагреватели"
+      ],
+      "title": "Водонагреватель накопительный Thermex TitaniumHeat 50 V Slim",
+      "details": [],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 789000
+    },
+    {
+      "id": "2686",
+      "category": "computers",
+      "subcategory": [
+        "Компьютерная перефирия, гаджеты",
+        "Мышки"
+      ],
+      "title": "Мышь игровая A4Tech Bloody V7 Black",
+      "details": [],
+      "available": 22,
+      "incoming": 0,
+      "priceKopecks": 100000
+    },
+    {
+      "id": "4505",
+      "category": "accessories",
+      "subcategory": [
+        "Кухонные принадлежности",
+        "Ножи"
+      ],
+      "title": "Набор ножей Polaris Cook Master-5SS на подставке с точилкой",
+      "details": [],
+      "available": 1,
+      "incoming": 0,
+      "priceKopecks": 450000
+    }
+  ]
+}
