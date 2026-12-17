@@ -171,11 +171,15 @@ function renderCategories() {
   const stripEl = $("#category-strip");
   const alreadyVisible = stripEl.dataset.revealed === "1";
   stripEl.innerHTML = categories.slice(0, 6).filter(({ id }) => counts.has(id)).map(({ id, name, thumb }) => {
+    const count = counts.get(id) ?? 0;
+    const countLabel = count + " " + productWord[plural.select(count)];
     const symbol = thumb
-      ? '<img class="category-tile__thumb" src="' + appUrl(thumb) + '" alt="" width="68" height="54">'
+      ? '<img class="category-tile__thumb" src="' + appUrl(thumb) + '" alt="" width="56" height="56">'
       : icon("inventory_2");
     return '<button class="category-tile' + (alreadyVisible || reducedMotionQuery.matches ? " is-visible" : "") + '" type="button" data-category="' + id + '" aria-pressed="' + (id === view.category) + '">' +
-      symbol + '<span class="category-tile__label">' + escapeHTML(name.toLocaleLowerCase("ru")) + "</span></button>";
+      '<span class="category-tile__copy"><span class="category-tile__label">' + escapeHTML(name) + '</span>' +
+      '<span class="category-tile__count">' + countLabel + "</span></span>" +
+      symbol + "</button>";
   }).join("");
 
   const subcategories = [...new Set(catalog.filter((p) => !view.category || p.category === view.category).map(subcategoryOf).filter(Boolean))];
