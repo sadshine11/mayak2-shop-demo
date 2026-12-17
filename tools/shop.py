@@ -19,7 +19,14 @@ else:
     from import_catalog import parse_catalog, write_catalog
 
 
-DELIVERY = {"baseRubles": 500, "perKmRubles": 35, "maxKm": 50}
+DELIVERY = {
+    "cityRubles": 1200,
+    "remoteRubles": 1500,
+    "baseRubles": 850,
+    "perKmRubles": 35,
+    "roundTrip": True,
+    "maxKm": 100,
+}
 STATES = {"new": ("new", "confirmed", "cancelled"),
           "confirmed": ("confirmed", "completed", "cancelled"),
           "completed": ("completed",), "cancelled": ("cancelled",)}
@@ -31,15 +38,21 @@ class ShopError(Exception):
         self.status = status
 
 
-def delivery_price(value):
+def delivery_price(value, zone="suburb"):
+    if zone == "city":
+        return {"zone": "city", "distanceKm": None, "priceKopecks": 100 * DELIVERY["cityRubles"]}
+    if zone == "remote":
+        return {"zone": "remote", "distanceKm": None, "priceKopecks": 100 * DELIVERY["remoteRubles"]}
     try:
         distance = Decimal(str(value).strip().replace(",", "."))
     except InvalidOperation as exc:
-        raise ShopError("Введите расстояние от склада в километрах.") from exc
+        raise ShopError("Введите расстояние в километрах.") from exc
     if not distance.is_finite() or not 0 <= distance <= DELIVERY["maxKm"]:
         raise ShopError(f'Расстояние должно быть от 0 до {DELIVERY["maxKm"]} км.')
-    billable = int(distance.to_integral_value(rounding=ROUND_CEILING))
-    return {"distanceKm": float(distance), "billableKm": billable,
+    billable_one_way = int(distance.to_integral_value(rounding=ROUND_CEILING))
+    multiplier = 2 if DELIVERY.get("roundTrip") else 1
+    billable = billable_one_way * multiplier
+    return {"zone": "suburb", "distanceKm": float(distance), "billableKm": billable,
             "priceKopecks": 100 * (DELIVERY["baseRubles"] + DELIVERY["perKmRubles"] * billable)}
 
 
@@ -73,7 +86,7 @@ def merge_price_list(current, incoming, disable_missing):
             additions.append(proposed)
             products[code] = proposed
             continue
-        updated = {**proposed, **{key: existing[key] for key in ("title", "details")}}
+        updated = {**proposed, **{key: existing[key] for key in ("title", "details", "oldPriceKopecks") if key in existing}}
         if updated != existing:
             changes.append({"before": existing, "after": updated})
         products[code] = updated
@@ -147,6 +160,8 @@ class Shop:
             raise ShopError("Укажите до 40 строк характеристик.")
         details = [field(line, "Характеристика", 240) for line in details_raw]
         price = integer(data.get("priceKopecks"), "Цена", 1, 100_000_000)
+        old_price_raw = data.get("oldPriceKopecks")
+        old_price = integer(old_price_raw, "Старая цена", 1, 100_000_000) if old_price_raw is not None else None
         available = integer(data.get("available"), "Доступно", 0, 999_999)
         incoming = integer(data.get("incoming"), "Ожидается", 0, 999_999)
         with self.catalog_lock:
@@ -157,6 +172,10 @@ class Shop:
             if product is None:
                 raise ShopError("Товар не найден.", 404)
             product.update(title=title, details=details, priceKopecks=price, available=available, incoming=incoming)
+            if old_price and old_price > price:
+                product["oldPriceKopecks"] = old_price
+            else:
+                product.pop("oldPriceKopecks", None)
             write_catalog(catalog, self.catalog_path)
 
     def update_photo(self, code, raw):

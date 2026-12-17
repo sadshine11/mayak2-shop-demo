@@ -17,7 +17,8 @@
       ],
       "available": 2,
       "incoming": 0,
-      "priceKopecks": 4300000
+      "priceKopecks": 4300000,
+      "oldPriceKopecks": 4850000
     },
     {
       "id": "4799",
@@ -35,7 +36,8 @@
       ],
       "available": 5,
       "incoming": 0,
-      "priceKopecks": 3980000
+      "priceKopecks": 3980000,
+      "oldPriceKopecks": 4490000
     },
     {
       "id": "4708",
@@ -51,7 +53,8 @@
       ],
       "available": 2,
       "incoming": 0,
-      "priceKopecks": 1385000
+      "priceKopecks": 1385000,
+      "oldPriceKopecks": 1590000
     },
     {
       "id": "0682",
@@ -84,7 +87,8 @@
       ],
       "available": 1,
       "incoming": 0,
-      "priceKopecks": 2995000
+      "priceKopecks": 2995000,
+      "oldPriceKopecks": 3390000
     },
     {
       "id": "4294",
@@ -120,7 +124,8 @@
       ],
       "available": 1,
       "incoming": 0,
-      "priceKopecks": 2780000
+      "priceKopecks": 2780000,
+      "oldPriceKopecks": 3190000
     },
     {
       "id": "4795",
@@ -139,7 +144,8 @@
       ],
       "available": 2,
       "incoming": 0,
-      "priceKopecks": 3895000
+      "priceKopecks": 3895000,
+      "oldPriceKopecks": 4390000
     },
     {
       "id": "4789",
@@ -319,7 +325,8 @@
       ],
       "available": 2,
       "incoming": 0,
-      "priceKopecks": 1310000
+      "priceKopecks": 1310000,
+      "oldPriceKopecks": 1990000
     },
     {
       "id": "3200",
@@ -452,7 +459,8 @@
       ],
       "available": 2,
       "incoming": 0,
-      "priceKopecks": 2350000
+      "priceKopecks": 2350000,
+      "oldPriceKopecks": 2690000
     },
     {
       "id": "4373",
@@ -1361,7 +1369,8 @@
       "details": [],
       "available": 1,
       "incoming": 0,
-      "priceKopecks": 3000000
+      "priceKopecks": 3000000,
+      "oldPriceKopecks": 4290000
     },
     {
       "id": "4826",
@@ -1428,7 +1437,8 @@
       ],
       "available": 1,
       "incoming": 0,
-      "priceKopecks": 4795000
+      "priceKopecks": 4795000,
+      "oldPriceKopecks": 4990000
     },
     {
       "id": "4816",

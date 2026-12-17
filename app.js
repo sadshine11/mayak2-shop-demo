@@ -1,10 +1,27 @@
 const $ = (selector) => document.querySelector(selector);
 const APP_BASE = new URL("./", import.meta.url);
 const appUrl = (path) => new URL(String(path).replace(/^\//, ""), APP_BASE).href;
-const DELIVERY_TARIFF = { baseRubles: 500, perKmRubles: 35, maxKm: 50 };
+const DELIVERY_TARIFF = {
+  cityRubles: 1200,
+  remoteRubles: 1500,
+  baseRubles: 850,
+  perKmRubles: 35,
+  roundTrip: true,
+  maxKm: 100,
+};
+const PROMO_CODES = {
+  SKIDKA5: { type: "percent", value: 5, label: "−5%" },
+  PROMO1000: { type: "fixed", value: 100000, label: "−1 000 ₽" },
+};
+const PAYMENT_DISCOUNT_PERCENT = 3;
+const PICKUP_POINTS = [
+  "Красноярск, ул. Судостроительная, 117/2",
+  "Красноярск, ул. Пограничников, 44, стр. 37",
+];
 const DEMO_CATALOG_KEY = "mayak2-demo-catalog-overrides";
 const DEMO_PHOTO_KEY = "mayak2-demo-photo-overrides";
 const DEMO_ORDERS_KEY = "mayak2-demo-orders";
+let activePromoCode = "";
 
 const categories = [
   { id: "large", name: "Крупная техника", thumb: "assets/cat-large.webp" },
@@ -177,12 +194,17 @@ function renderCategories() {
 }
 
 function renderProduct(product, index) {
-  const { id, title, details, priceKopecks, available } = product;
+  const { id, title, details, priceKopecks, oldPriceKopecks, available } = product;
   const safeId = escapeHTML(id);
   const safeTitle = escapeHTML(title);
   const url = escapeHTML(appUrl("products/sku-" + encodeURIComponent(id) + "/"));
   const specs = details.slice(0, 2).map(escapeHTML).join(" · ");
   const badge = stockBadge(product);
+  const hasOldPrice = Number.isInteger(oldPriceKopecks) && oldPriceKopecks > priceKopecks;
+  const priceBlock = hasOldPrice
+    ? '<span class="product-card__price-stack"><span class="product-card__old-price">' + money(oldPriceKopecks) +
+      '</span><span class="product-card__price">' + money(priceKopecks) + "</span></span>"
+    : '<span class="product-card__price">' + money(priceKopecks) + "</span>";
 
   return '<article class="product-card is-visible">' +
     '<a class="product-card__img-wrap" href="' + url + '" aria-label="Открыть ' + safeTitle + '">' +
@@ -194,7 +216,7 @@ function renderProduct(product, index) {
     "<span>" + badge.label + "</span></div>" +
     '<button type="button" class="product-card__btn' + (available ? "" : " product-card__btn--out") + '" data-add="' + safeId + '" aria-label="' +
     (available ? "В корзину: " + safeTitle : "Нет в наличии: " + safeTitle) + '"' + (available ? "" : " disabled") + ">" +
-    '<span class="product-card__price">' + money(priceKopecks) + "</span>" +
+    priceBlock +
     '<span class="product-card__action">' + (available ? "В корзину" : "Нет в наличии") + "</span>" +
     "</button></article>";
 }
@@ -333,10 +355,47 @@ function changeQuantity(id, delta, sourceBtn) {
   return true;
 }
 
+function calculateCartTotals(subtotalKopecks, { promoCode = activePromoCode, payment = "card", deliveryKopecks = null } = {}) {
+  let promoDiscount = 0;
+  const promo = PROMO_CODES[promoCode];
+  if (promo) {
+    promoDiscount = promo.type === "percent"
+      ? Math.round((subtotalKopecks * promo.value) / 100)
+      : Math.min(subtotalKopecks, promo.value);
+  }
+  const afterPromo = Math.max(0, subtotalKopecks - promoDiscount);
+  const paymentDiscount = (payment === "sbp" || payment === "cash")
+    ? Math.round((afterPromo * PAYMENT_DISCOUNT_PERCENT) / 100)
+    : 0;
+  const goodsTotal = Math.max(0, afterPromo - paymentDiscount);
+  const grandTotal = deliveryKopecks !== null ? goodsTotal + deliveryKopecks : goodsTotal;
+  return { subtotalKopecks, promoDiscount, paymentDiscount, goodsTotal, deliveryKopecks, grandTotal };
+}
+
+function renderBreakdownHTML(totals, { payment = "card", deliveryLabel = "" } = {}) {
+  const rows = ['<div class="cart-breakdown__row"><span>Товары</span><span>' + money(totals.subtotalKopecks) + "</span></div>"];
+  if (totals.promoDiscount > 0) {
+    rows.push('<div class="cart-breakdown__row cart-breakdown__row--discount"><span>Промокод ' + escapeHTML(activePromoCode) +
+      "</span><span>−" + money(totals.promoDiscount) + "</span></div>");
+  }
+  if (totals.paymentDiscount > 0) {
+    const label = payment === "sbp" ? "Скидка за оплату по СБП (−3%)" : "Скидка за наличный расчёт (−3%)";
+    rows.push('<div class="cart-breakdown__row cart-breakdown__row--discount"><span>' + label +
+      "</span><span>−" + money(totals.paymentDiscount) + "</span></div>");
+  }
+  if (deliveryLabel) {
+    rows.push('<div class="cart-breakdown__row"><span>Доставка</span><span>' + deliveryLabel + "</span></div>");
+  }
+  rows.push('<div class="cart-breakdown__row cart-breakdown__row--total"><span>Итого</span><strong class="amount">' +
+    money(totals.grandTotal) + "</strong></div>");
+  return '<div class="cart-breakdown" id="cart-breakdown">' + rows.join("") + "</div>";
+}
+
 function renderCart(focusSelector) {
   const target = $("#cart-content");
   const lines = [...browserCart].map(([id, quantity]) => ({ product: byId.get(id), quantity }));
   if (!lines.length) {
+    activePromoCode = "";
     target.innerHTML = '<p class="checkout-note">В корзине пока нет товаров.</p>';
     if (focusSelector) $("#cart-dialog .icon-button").focus();
     return;
@@ -352,23 +411,58 @@ function renderCart(focusSelector) {
       (quantity >= product.available ? " disabled" : "") + ">" + icon("add") + "</button></div></li>";
   }).join("");
   const subtotal = lines.reduce((total, row) => total + row.product.priceKopecks * row.quantity, 0);
-  target.innerHTML = '<ul class="cart-lines">' + rows + '</ul><div class="cart-summary"><span>Стоимость товаров</span>' +
-    '<strong class="amount">' + money(subtotal) + "</strong></div>" +
+  const totals = calculateCartTotals(subtotal, { promoCode: activePromoCode, payment: "card" });
+  const promoApplied = Boolean(PROMO_CODES[activePromoCode]);
+  const promoHTML = '<div class="promo-box"><div class="promo-row">' +
+    '<input type="text" id="promo-input" placeholder="Промокод (например, SKIDKA5)" value="' + escapeHTML(activePromoCode) + '" maxlength="24">' +
+    '<button type="button" class="button outline" id="apply-promo">' + (promoApplied ? "Сбросить" : "Применить") + "</button></div>" +
+    '<p class="promo-status" id="promo-status"' + (promoApplied ? "" : " hidden") + '>' +
+    (promoApplied ? "Промокод " + escapeHTML(activePromoCode) + " применён (" + PROMO_CODES[activePromoCode].label + ")." : "") + "</p>" +
+    '<p class="promo-hint">Демо-промокоды: SKIDKA5 (−5%), PROMO1000 (−1 000 ₽)</p></div>';
+  target.innerHTML = '<ul class="cart-lines">' + rows + "</ul>" + promoHTML +
+    renderBreakdownHTML(totals) +
     '<button class="button dark" type="button" id="start-checkout">Оформить заказ</button>';
+  $("#apply-promo")?.addEventListener("click", () => {
+    const input = $("#promo-input");
+    const status = $("#promo-status");
+    if (PROMO_CODES[activePromoCode]) {
+      activePromoCode = "";
+      renderCart("#promo-input");
+      return;
+    }
+    const candidate = input.value.trim().toUpperCase();
+    if (!candidate) return;
+    if (PROMO_CODES[candidate]) {
+      activePromoCode = candidate;
+      renderCart("#start-checkout");
+    } else {
+      status.hidden = false;
+      status.classList.add("promo-status--error");
+      status.textContent = "Промокод не найден. Попробуйте SKIDKA5 или PROMO1000.";
+    }
+  });
   if (focusSelector) (target.querySelector(focusSelector + ":not(:disabled)") ?? $("#start-checkout")).focus();
 }
 
-function computeDelivery(rawValue) {
-  const normalized = String(rawValue ?? "").trim().replace(",", ".");
+function computeDelivery(zone, rawDistance = "") {
+  if (zone === "city") {
+    return { zone: "city", distanceKm: null, priceKopecks: DELIVERY_TARIFF.cityRubles * 100 };
+  }
+  if (zone === "remote") {
+    return { zone: "remote", distanceKm: null, priceKopecks: DELIVERY_TARIFF.remoteRubles * 100 };
+  }
+  const normalized = String(rawDistance ?? "").trim().replace(",", ".");
   const distance = Number(normalized);
   if (!normalized || !Number.isFinite(distance) || distance < 0 || distance > DELIVERY_TARIFF.maxKm) {
-    throw new Error("Расстояние должно быть от 0 до " + DELIVERY_TARIFF.maxKm + " км.");
+    throw new Error("Укажите расстояние в одну сторону от 0 до " + DELIVERY_TARIFF.maxKm + " км.");
   }
-  const billable = Math.ceil(distance);
+  const billableOneWay = Math.ceil(distance);
+  const multiplier = DELIVERY_TARIFF.roundTrip ? 2 : 1;
   return {
+    zone: "suburb",
     distanceKm: distance,
-    billableKm: billable,
-    priceKopecks: 100 * (DELIVERY_TARIFF.baseRubles + DELIVERY_TARIFF.perKmRubles * billable),
+    billableKm: billableOneWay * multiplier,
+    priceKopecks: 100 * (DELIVERY_TARIFF.baseRubles + DELIVERY_TARIFF.perKmRubles * billableOneWay * multiplier),
   };
 }
 
@@ -390,6 +484,12 @@ function createLocalDemoOrder(payload) {
     return { id, title: product.title, unitPriceKopecks: product.priceKopecks, quantity };
   });
   const subtotal = lines.reduce((sum, line) => sum + line.unitPriceKopecks * line.quantity, 0);
+  const deliveryKopecks = payload.fulfillment === "pickup" ? 0 : (payload.deliveryKopecks ?? null);
+  const totals = calculateCartTotals(subtotal, {
+    promoCode: payload.promoCode ?? "",
+    payment: payload.payment ?? "card",
+    deliveryKopecks,
+  });
   const number = crypto.randomUUID().replaceAll("-", "").slice(0, 12).toUpperCase();
   const order = {
     number,
@@ -399,11 +499,13 @@ function createLocalDemoOrder(payload) {
     phone: payload.phone,
     address: payload.address,
     fulfillment: payload.fulfillment,
+    payment: payload.payment ?? "card",
+    promoCode: payload.promoCode ?? "",
     items: lines,
-    subtotalKopecks: subtotal,
-    distanceKm: null,
-    deliveryKopecks: payload.fulfillment === "pickup" ? 0 : null,
-    totalKopecks: payload.fulfillment === "pickup" ? subtotal : null,
+    subtotalKopecks: totals.goodsTotal,
+    distanceKm: payload.distanceKm ?? null,
+    deliveryKopecks,
+    totalKopecks: deliveryKopecks !== null ? totals.grandTotal : null,
     nextStatuses: ["new", "confirmed", "cancelled"],
   };
   const existing = readLocalJson(DEMO_ORDERS_KEY, []);
@@ -428,15 +530,34 @@ async function submitOrder(payload) {
 
 function startCheckout() {
   $("#start-checkout").hidden = true;
+  const promoBox = $(".promo-box");
+  if (promoBox) promoBox.hidden = true;
   for (const controls of document.querySelectorAll(".cart-row .quantity")) controls.hidden = true;
+  const pickupOptions = PICKUP_POINTS.map((addr) =>
+    '<option value="' + escapeHTML(addr) + '">' + escapeHTML(addr) + "</option>"
+  ).join("");
   $("#cart-content").insertAdjacentHTML("beforeend",
-    '<form id="checkout" class="checkout-form"><fieldset><legend>Как получить заказ</legend>' +
-    '<div class="choices"><label class="choice"><input type="radio" name="fulfillment" value="pickup" checked> Самовывоз</label>' +
+    '<form id="checkout" class="checkout-form">' +
+    '<fieldset><legend>Как получить заказ</legend>' +
+    '<div class="choices"><label class="choice"><input type="radio" name="fulfillment" value="pickup" checked> Самовывоз (бесплатно)</label>' +
     '<label class="choice"><input type="radio" name="fulfillment" value="delivery"> Доставка</label></div></fieldset>' +
-    '<label class="order-field" id="address-field" hidden>Адрес доставки<input name="address" autocomplete="street-address" maxlength="180"></label>' +
+    '<label class="order-field" id="pickup-field">Пункт самовывоза<select name="pickupPoint">' + pickupOptions + "</select></label>" +
+    '<label class="order-field" id="zone-field" hidden>Зона доставки<select name="zone">' +
+    '<option value="city">По Красноярску до подъезда — 1 200 ₽</option>' +
+    '<option value="remote">Удалённый район — 1 500 ₽</option>' +
+    '<option value="suburb">За город — 850 ₽ + 35 ₽/км (в обе стороны)</option>' +
+    "</select></label>" +
+    '<label class="order-field" id="suburb-km-field" hidden>Расстояние за город, км (в одну сторону)<input name="distanceKm" type="number" min="0" max="100" step="0.1" placeholder="Например, 15"></label>' +
+    '<label class="order-field" id="address-field" hidden>Адрес доставки<input name="address" autocomplete="street-address" maxlength="180" placeholder="Красноярск, улица, дом"></label>' +
+    '<fieldset><legend>Способ оплаты</legend>' +
+    '<div class="choices">' +
+    '<label class="choice"><input type="radio" name="payment" value="sbp" checked> По СБП / QR <span class="choice-badge">−3%</span></label>' +
+    '<label class="choice"><input type="radio" name="payment" value="cash"> Наличными <span class="choice-badge">−3%</span></label>' +
+    '<label class="choice"><input type="radio" name="payment" value="card"> Картой на сайте</label>' +
+    "</div></fieldset>" +
     '<label class="order-field">Имя<input name="name" autocomplete="given-name" required maxlength="70"></label>' +
-    '<label class="order-field">Телефон<input name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="22"></label>' +
-    '<p class="checkout-note" id="checkout-delivery" hidden>Менеджер проверит маршрут от склада и подтвердит стоимость доставки.</p>' +
+    '<label class="order-field">Телефон<input name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="22" placeholder="+7 900 000-00-00"></label>' +
+    '<p class="checkout-note" id="checkout-delivery" hidden>Доставка до подъезда. Подъём на этаж и грузчики оплачиваются отдельно. Итоговую сумму подтвердит менеджер по звонку.</p>' +
     '<p class="field-error" id="checkout-error" role="alert" hidden></p>' +
     '<div class="checkout-actions"><button class="button outline" type="button" id="back-to-cart">К корзине</button>' +
     '<button class="button dark" type="submit">Отправить заказ</button></div></form>');
@@ -444,12 +565,56 @@ function startCheckout() {
   const requestId = crypto.randomUUID();
   const submit = form.querySelector('[type="submit"]');
   form.querySelector('input[name="fulfillment"]').focus();
-  form.addEventListener("change", () => {
+
+  function syncCheckoutSummary() {
+    const lines = [...browserCart].map(([id, quantity]) => ({ id, quantity }));
+    const subtotal = lines.reduce((total, { id, quantity }) => total + byId.get(id).priceKopecks * quantity, 0);
     const delivery = form.elements.fulfillment.value === "delivery";
+    const zone = form.elements.zone.value;
+    const payment = form.elements.payment.value;
+    $("#pickup-field").hidden = delivery;
+    $("#zone-field").hidden = !delivery;
+    $("#suburb-km-field").hidden = !delivery || zone !== "suburb";
     $("#address-field").hidden = !delivery;
     $("#checkout-delivery").hidden = !delivery;
     form.elements.address.required = delivery;
-  });
+
+    let deliveryKopecks = 0;
+    let deliveryLabel = "Бесплатно (самовывоз)";
+    if (delivery) {
+      if (zone === "city") {
+        deliveryKopecks = DELIVERY_TARIFF.cityRubles * 100;
+        deliveryLabel = money(deliveryKopecks) + " (до подъезда)";
+      } else if (zone === "remote") {
+        deliveryKopecks = DELIVERY_TARIFF.remoteRubles * 100;
+        deliveryLabel = money(deliveryKopecks) + " (удалённый район)";
+      } else {
+        const rawKm = form.elements.distanceKm.value;
+        if (rawKm !== "") {
+          try {
+            const est = computeDelivery("suburb", rawKm);
+            deliveryKopecks = est.priceKopecks;
+            deliveryLabel = money(deliveryKopecks) + " (ориентир)";
+          } catch {
+            deliveryKopecks = null;
+            deliveryLabel = "уточнит менеджер";
+          }
+        } else {
+          deliveryKopecks = null;
+          deliveryLabel = "от 850 ₽ + 35 ₽/км (туда и обратно)";
+        }
+      }
+    }
+    const totals = calculateCartTotals(subtotal, { promoCode: activePromoCode, payment, deliveryKopecks });
+    const oldBreakdown = $("#cart-breakdown");
+    if (oldBreakdown) oldBreakdown.outerHTML = renderBreakdownHTML(totals, { payment, deliveryLabel });
+    return { subtotal, deliveryKopecks, payment, zone, delivery };
+  }
+
+  form.addEventListener("change", syncCheckoutSummary);
+  form.addEventListener("input", syncCheckoutSummary);
+  syncCheckoutSummary();
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!browserCart.size || submit.disabled) return;
@@ -464,11 +629,26 @@ function startCheckout() {
       return;
     }
     const error = $("#checkout-error");
+    const state = syncCheckoutSummary();
     const lines = [...browserCart].map(([id, quantity]) => ({ id, quantity }));
-    const subtotalKopecks = lines.reduce((total, { id, quantity }) => total + byId.get(id).priceKopecks * quantity, 0);
+    const addressValue = state.delivery
+      ? address.value.trim()
+      : form.elements.pickupPoint.value;
     const payload = {
-      requestId, items: lines, subtotalKopecks, name: name.value.trim(), phone: phone.value.trim(),
-      fulfillment: form.elements.fulfillment.value, address: address.value.trim(),
+      requestId,
+      items: lines,
+      subtotalKopecks: state.subtotal,
+      name: name.value.trim(),
+      phone: phone.value.trim(),
+      fulfillment: form.elements.fulfillment.value,
+      address: addressValue,
+      payment: state.payment,
+      promoCode: activePromoCode,
+      deliveryZone: state.delivery ? state.zone : "pickup",
+      distanceKm: state.delivery && state.zone === "suburb" && form.elements.distanceKm.value !== ""
+        ? Number(form.elements.distanceKm.value.replace(",", "."))
+        : null,
+      deliveryKopecks: state.deliveryKopecks,
     };
     error.hidden = true;
     for (const control of form.elements) control.disabled = true;
@@ -476,9 +656,10 @@ function startCheckout() {
     try {
       const result = await submitOrder(payload);
       browserCart.clear();
+      activePromoCode = "";
       persistCart();
       $("#cart-content").innerHTML = '<p class="order-result" role="status"><strong>Заказ № ' + escapeHTML(result.number) +
-        " принят.</strong><br>Менеджер свяжется с вами для подтверждения.</p>" +
+        " принят.</strong><br>Менеджер свяжется с вами по телефону для подтверждения наличия и итоговой суммы.</p>" +
         '<button type="button" class="button dark" id="finish-order">Вернуться в каталог</button>';
       if ($("#cart-dialog").open) $("#finish-order").focus();
     } catch (failure) {
@@ -713,15 +894,19 @@ $("#cta-open-cart")?.addEventListener("click", openCartModal);
 function setupDeliveryEstimate() {
   const form = $("#delivery-estimate");
   const result = $("#delivery-result");
-  if (!form || !result) return;
-  fetch(appUrl("api/delivery")).then((response) => {
-    const contentType = response.headers.get("content-type") ?? "";
-    if (!response.ok || !contentType.includes("application/json")) throw new Error("Delivery unavailable");
-    return response.json();
-  }).then((tariff) => {
-    $("#delivery-tariff").textContent = tariff.baseRubles + " ₽ + " + tariff.perKmRubles +
-      " ₽ за каждый начатый километр от склада. Доставка до " + tariff.maxKm + " км.";
-  }).catch(() => {});
+  const zoneSelect = $("#delivery-zone");
+  const distField = $("#delivery-distance-field");
+  if (!form || !result || !zoneSelect) return;
+
+  function syncZone() {
+    const isSuburb = zoneSelect.value === "suburb";
+    if (distField) distField.hidden = !isSuburb;
+    if (form.elements.distance) form.elements.distance.required = isSuburb;
+    result.hidden = true;
+  }
+  zoneSelect.addEventListener("change", syncZone);
+  syncZone();
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const button = form.querySelector('[type="submit"]');
@@ -729,17 +914,20 @@ function setupDeliveryEstimate() {
     result.hidden = false;
     result.textContent = "Рассчитываем…";
     try {
-      const query = new URLSearchParams({ distance: form.elements.distance.value });
+      const zone = zoneSelect.value;
+      const distance = form.elements.distance?.value ?? "";
+      const query = new URLSearchParams(zone === "suburb" ? { zone, distance } : { zone });
       const response = await fetch(appUrl("api/delivery?" + query));
       const contentType = response.headers.get("content-type") ?? "";
       let estimate;
       if (response.status === 404 || response.status === 405 || !contentType.includes("application/json")) {
-        estimate = computeDelivery(form.elements.distance.value);
+        estimate = computeDelivery(zone, distance);
       } else {
         estimate = await response.json();
         if (!response.ok) throw new Error(estimate.error);
       }
-      result.textContent = "Ориентир: " + money(estimate.priceKopecks) + ". Итоговую сумму подтвердит менеджер.";
+      result.textContent = "Ориентир до подъезда: " + money(estimate.priceKopecks) +
+        ". Подъём и грузчики оплачиваются отдельно, подтверждение звонком менеджера.";
     } catch (error) {
       result.textContent = error.message || "Расчёт недоступен. Попробуйте ещё раз.";
     } finally {

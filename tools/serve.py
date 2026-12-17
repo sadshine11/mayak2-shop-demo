@@ -72,12 +72,22 @@ def product_content(product, photos, root, base_prefix="/"):
     if kopecks:
         price += f",{kopecks:02d}"
 
+    old_price_html = ""
+    old_kopecks = product.get("oldPriceKopecks")
+    if isinstance(old_kopecks, int) and old_kopecks > product["priceKopecks"]:
+        old_rub, old_kop = divmod(old_kopecks, 100)
+        old_str = f"{old_rub:,}".replace(",", "\u00a0")
+        if old_kop:
+            old_str += f",{old_kop:02d}"
+        pct = round((1 - product["priceKopecks"] / old_kopecks) * 100)
+        old_price_html = f'<span class="product-old-price">{old_str}\u00a0₽</span><span class="discount-tag">−{pct}%</span>'
+
     template = Template((ROOT / "tools" / "product.html").read_text(encoding="utf-8"))
     return template.substitute(
         base=base_prefix,
         title=title, code=code, picture=picture, category=escape(category),
         category_url=escape(category_url), details=details, stock=stock,
-        stock_badge_class=stock_badge_class, price=price,
+        stock_badge_class=stock_badge_class, price=price, old_price_html=old_price_html,
     )
 
 
@@ -141,8 +151,13 @@ class ShopHandler(SimpleHTTPRequestHandler):
             return
         try:
             if url.path == "/api/delivery":
-                distance = parse_qs(url.query, keep_blank_values=True).get("distance", [None])[0]
-                self.json_response({**DELIVERY, **(delivery_price(distance) if distance is not None else {})})
+                qs = parse_qs(url.query, keep_blank_values=True)
+                zone = qs.get("zone", [None])[0]
+                distance = qs.get("distance", [None])[0]
+                if zone or distance is not None:
+                    self.json_response({**DELIVERY, **delivery_price(distance, zone=zone or "suburb")})
+                else:
+                    self.json_response(DELIVERY)
             elif url.path == "/api/admin/snapshot":
                 if self.require_admin():
                     self.json_response(self.server.shop.snapshot())

@@ -4,22 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="Маяк² — каталог бытовой техники, самовывоз со склада и доставка.">
+  <meta name="description" content="Маяк² — каталог бытовой техники в Красноярске, самовывоз со склада и доставка.">
   <title>Маяк² — бытовая техника</title>
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script type="module" src="app.js?v=3"></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script type="module" src="app.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#main-content">К основному содержимому</a>
 
   <div class="announcement">
-    <span class="announcement__text">Самовывоз со склада</span>
-    <a href="#delivery" class="announcement__link">Условия доставки и оплаты</a>
+    <span class="announcement__text">Красноярск · Самовывоз: Судостроительная 117/2 и Пограничников 44 стр 37</span>
+    <a href="#delivery" class="announcement__link">Доставка и оплата</a>
+    <a href="tel:+79059766665" class="announcement__link">8 905 976-66-65</a>
   </div>
 
   <header class="site-header" id="site-header">
@@ -70,7 +71,7 @@
             <span class="hero__line-mask"><span class="hero__line" data-hero-line="2">для вашего дома</span></span>
           </h1>
         </div>
-        <p class="hero__lead">От холодильников и встраиваемой техники до кофемашин. Доставка по городу и в пригород до 50&nbsp;км.</p>
+        <p class="hero__lead">От холодильников и встраиваемой техники до кофемашин. Доставка по Красноярску и за город, скидка за СБП и наличные.</p>
         <nav class="hero__tabs" id="hero-tabs" aria-label="Основные разделы"></nav>
       </div>
 
@@ -166,21 +167,29 @@
 
     <section class="container delivery-section" id="delivery" aria-labelledby="delivery-title">
       <div class="delivery-head">
-        <h2 id="delivery-title">Доставка и получение</h2>
-        <p class="muted">Оценка стоимости доставки по маршруту и условия выдачи заказа</p>
+        <h2 id="delivery-title">Доставка, самовывоз и оплата</h2>
+        <p class="muted">Красноярск и пригород · подтверждение звонком менеджера</p>
       </div>
       <div class="delivery-grid">
         <article class="delivery-card delivery-card--calc">
           <div class="delivery-card__top">
-            <span class="delivery-card__kicker">Доставка</span>
+            <span class="delivery-card__kicker">Доставка до подъезда</span>
             <span class="icon" aria-hidden="true">local_shipping</span>
           </div>
-          <p class="delivery-card__metric">от 500&nbsp;₽</p>
-          <p class="delivery-card__desc" id="delivery-tariff">500&nbsp;₽ + 35&nbsp;₽ за каждый начатый километр от склада. Доставка до 50&nbsp;км.</p>
+          <p class="delivery-card__metric">от 1&nbsp;200&nbsp;₽</p>
+          <p class="delivery-card__desc" id="delivery-tariff">По Красноярску — 1&nbsp;200&nbsp;₽, удалённый район — 1&nbsp;500&nbsp;₽. За город — 850&nbsp;₽ + 35&nbsp;₽/км (в обе стороны). Подъём и грузчики оплачиваются отдельно.</p>
           <form class="delivery-estimate" id="delivery-estimate">
-            <label class="delivery-field">
-              <span>Расстояние, км</span>
-              <input type="number" name="distance" min="0" max="50" step="0.1" placeholder="12,3" required>
+            <label class="delivery-field delivery-field--full">
+              <span>Зона доставки</span>
+              <select name="zone" id="delivery-zone">
+                <option value="city">По Красноярску до подъезда — 1 200 ₽</option>
+                <option value="remote">Удалённый район — 1 500 ₽</option>
+                <option value="suburb">За город — 850 ₽ + 35 ₽/км (в обе стороны)</option>
+              </select>
+            </label>
+            <label class="delivery-field" id="delivery-distance-field" hidden>
+              <span>Расстояние, км (в одну сторону)</span>
+              <input type="number" name="distance" min="0" max="100" step="0.1" placeholder="15">
             </label>
             <button class="button dark delivery-submit" type="submit">Рассчитать</button>
             <p class="delivery-result" id="delivery-result" role="status" hidden></p>
@@ -189,28 +198,37 @@
 
         <article class="delivery-card">
           <div class="delivery-card__top">
-            <span class="delivery-card__kicker">Самовывоз</span>
+            <span class="delivery-card__kicker">Самовывоз в Красноярске</span>
             <span class="icon" aria-hidden="true">storefront</span>
           </div>
           <p class="delivery-card__metric">Бесплатно</p>
-          <p class="delivery-card__desc">Заберите технику со склада после подтверждения заказа и согласования времени выдачи с менеджером.</p>
-          <p class="delivery-card__foot">Выдача по номеру заказа</p>
+          <p class="delivery-card__desc">
+            ул. Судостроительная, 117/2<br>
+            ул. Пограничников, 44, стр. 37
+          </p>
+          <p class="delivery-card__foot">Пн–Пт 10:00–20:00 · Сб 10:00–13:00 · Вс — выходной</p>
         </article>
 
         <article class="delivery-card">
           <div class="delivery-card__top">
-            <span class="delivery-card__kicker">Оплата</span>
+            <span class="delivery-card__kicker">Оплата и скидки</span>
             <span class="icon" aria-hidden="true">shopping_bag</span>
           </div>
-          <p class="delivery-card__metric">После подтверждения</p>
-          <p class="delivery-card__desc">Менеджер проверит наличие техники на складе, подтвердит итоговую сумму и согласует удобный способ оплаты.</p>
-          <p class="delivery-card__foot">Без предоплаты при оформлении</p>
+          <p class="delivery-card__metric">−3% за СБП и наличные</p>
+          <p class="delivery-card__desc">Оплата на сайте по СБП / QR, картой или наличными при получении. При оформлении действуют промокоды и скидка за СБП или наличный расчёт.</p>
+          <p class="delivery-card__foot">Промокоды для проверки: <code>SKIDKA5</code> (−5%), <code>PROMO1000</code> (−1&nbsp;000&nbsp;₽)</p>
         </article>
       </div>
     </section>
 
-    <section class="call-block" id="callBlock" aria-label="Быстрые действия">
-      <p class="call-block__label">Готовы оформить заказ или проверить наличие?</p>
+    <section class="call-block" id="callBlock" aria-label="Контакты и быстрые действия">
+      <p class="call-block__label">Красноярск · Пн–Пт 10:00–20:00, Сб 10:00–13:00</p>
+      <div class="call-block__phones">
+        <a href="tel:+79059766665" class="call-block__phone">8 905 976-66-65</a>
+        <a href="tel:+79135817025" class="call-block__phone">8 913 581-70-25</a>
+        <a href="tel:+79135398584" class="call-block__phone">8 913 539-85-84</a>
+        <a href="mailto:t-expres@mail.ru" class="call-block__email">t-expres@mail.ru</a>
+      </div>
       <button type="button" class="call-block__link" id="cta-open-cart">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -225,10 +243,14 @@
   <footer class="container footer" id="footer">
     <div class="footer__bottom">
       <div class="footer__meta">
-        <span class="footer__copy" id="snapshot">Маяк² · Демоверсия каталога</span>
+        <div class="footer__legal">
+          <span class="footer__copy" id="snapshot">Маяк² · Демоверсия каталога</span>
+          <span class="footer__requisites">ИП Дианов Григорий Валентинович · ИНН 246407519296 · ОГРНИП 319246800133333</span>
+        </div>
         <nav class="footer__links" aria-label="Ссылки в подвале">
           <a href="#catalog" class="footer__link">Каталог</a>
           <a href="#delivery" class="footer__link">Доставка и оплата</a>
+          <a href="mailto:t-expres@mail.ru" class="footer__link">t-expres@mail.ru</a>
           <a href="admin/" class="footer__link">Управление</a>
         </nav>
       </div>

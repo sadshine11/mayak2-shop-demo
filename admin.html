@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/fonts.css">
-  <link rel="stylesheet" href="/styles.css?v=3">
-  <link rel="stylesheet" href="/admin.css?v=3">
-  <script type="module" src="/admin.js?v=3"></script>
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <link rel="stylesheet" href="/admin.css?v=4">
+  <script type="module" src="/admin.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#admin-main">К основному содержимому</a>
@@ -75,6 +75,7 @@
       <label class="order-field">Название<input name="title" required maxlength="240"></label>
       <div class="editor-numbers">
         <label class="order-field">Цена, ₽<input name="price" type="number" min="0.01" max="1000000" step="0.01" required></label>
+        <label class="order-field">Старая цена, ₽<input name="oldPrice" type="number" min="0" max="1000000" step="0.01" placeholder="Необязательно"></label>
         <label class="order-field">Доступно, шт.<input name="available" type="number" min="0" max="999999" step="1" required></label>
         <label class="order-field">Ожидается, шт.<input name="incoming" type="number" min="0" max="999999" step="1" required></label>
       </div>

@@ -1,7 +1,15 @@
 const $ = (selector) => document.querySelector(selector);
 const APP_BASE = new URL("./", import.meta.url);
 const appUrl = (path) => new URL(String(path).replace(/^\//, ""), APP_BASE).href;
-const DELIVERY_TARIFF = { baseRubles: 500, perKmRubles: 35, maxKm: 50 };
+const DELIVERY_TARIFF = {
+  cityRubles: 1200,
+  remoteRubles: 1500,
+  baseRubles: 850,
+  perKmRubles: 35,
+  roundTrip: true,
+  maxKm: 100,
+};
+const PAYMENT_LABELS = { sbp: "СБП / QR (−3%)", cash: "Наличные (−3%)", card: "Картой на сайте" };
 const STATES = {
   new: ["new", "confirmed", "cancelled"],
   confirmed: ["confirmed", "completed", "cancelled"],
@@ -55,14 +63,16 @@ function seedDemoOrders(products) {
       createdAt: new Date(Date.now() - 35 * 60 * 1000).toISOString(),
       status: "new",
       name: "Иван Петров",
-      phone: "+7 900 123-45-67",
-      address: "ул. Ленина, 42, кв. 15",
+      phone: "+7 905 123-45-67",
+      address: "Красноярск, ул. Взлётная, 24",
       fulfillment: "delivery",
+      payment: "sbp",
+      promoCode: "SKIDKA5",
       items: [{ id: first.id, title: first.title, unitPriceKopecks: first.priceKopecks, quantity: 1 }],
-      subtotalKopecks: first.priceKopecks,
+      subtotalKopecks: Math.round(first.priceKopecks * 0.95 * 0.97),
       distanceKm: null,
-      deliveryKopecks: null,
-      totalKopecks: null,
+      deliveryKopecks: 120000,
+      totalKopecks: Math.round(first.priceKopecks * 0.95 * 0.97) + 120000,
       nextStatuses: STATES.new,
     },
     {
@@ -70,14 +80,16 @@ function seedDemoOrders(products) {
       createdAt: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString(),
       status: "confirmed",
       name: "Ольга Смирнова",
-      phone: "+7 900 987-65-43",
-      address: "",
+      phone: "+7 913 987-65-43",
+      address: "Красноярск, ул. Судостроительная, 117/2",
       fulfillment: "pickup",
+      payment: "cash",
+      promoCode: "",
       items: [{ id: second.id, title: second.title, unitPriceKopecks: second.priceKopecks, quantity: 1 }],
-      subtotalKopecks: second.priceKopecks,
+      subtotalKopecks: Math.round(second.priceKopecks * 0.97),
       distanceKm: null,
       deliveryKopecks: 0,
-      totalKopecks: second.priceKopecks,
+      totalKopecks: Math.round(second.priceKopecks * 0.97),
       nextStatuses: STATES.confirmed,
     },
   ];
@@ -191,10 +203,13 @@ function renderProducts() {
   $("#admin-product-count").textContent = products.length + " из " + snapshot.products.length + " позиций";
   $("#admin-products").innerHTML = products.length ? products.map((product) => {
     const photo = photoURL(product.id);
+    const hasOld = Number.isInteger(product.oldPriceKopecks) && product.oldPriceKopecks > product.priceKopecks;
     return '<li><div class="admin-product-label">' +
       (photo ? '<img src="' + photo + '" loading="lazy" alt="">' : '<span class="admin-product-empty"></span>') +
       '<div><a href="' + h(productURL(product.id)) + '">' + h(product.title) + '</a><small>SKU ' + h(product.id) +
-      '</small></div></div><span class="admin-price">' + money(product.priceKopecks) + '</span><span>' + stockCell(product) +
+      '</small></div></div><span class="admin-price">' +
+      (hasOld ? '<small class="admin-old-price">' + money(product.oldPriceKopecks) + '</small>' : '') +
+      money(product.priceKopecks) + '</span><span>' + stockCell(product) +
       '</span><button class="button outline" type="button" data-edit="' + h(product.id) + '">Изменить</button></li>';
   }).join("") : '<li class="empty-row">Товары не найдены.</li>';
 }
@@ -214,6 +229,7 @@ function openEditor(code) {
   const { elements } = $("#editor-form");
   elements.title.value = product.title;
   elements.price.value = (product.priceKopecks / 100).toFixed(2);
+  elements.oldPrice.value = product.oldPriceKopecks ? (product.oldPriceKopecks / 100).toFixed(2) : "";
   elements.available.value = product.available;
   elements.incoming.value = product.incoming;
   elements.details.value = product.details.join("\n");
@@ -261,11 +277,13 @@ function orderHTML(order, isOpen) {
   const summary = '<div class="admin-order-summary"><span>Товары <strong>' + money(order.subtotalKopecks) +
     '</strong></span><span>Доставка <strong>' + (order.deliveryKopecks === null ? 'уточняется' : money(order.deliveryKopecks)) +
     '</strong></span><span>Итого <strong>' + (order.totalKopecks === null ? 'после расчёта' : money(order.totalKopecks)) + '</strong></span></div>';
+  const paymentNote = order.payment ? " · " + (PAYMENT_LABELS[order.payment] ?? order.payment) : "";
+  const promoNote = order.promoCode ? " · промокод " + h(order.promoCode) : "";
   return '<details class="admin-order" data-order="' + number + '"' + (isOpen ? ' open' : '') + '><summary><span><strong>№ ' +
     number + '</strong><span class="order-meta">' + dateTime.format(new Date(order.createdAt)) +
     '</span></span><span><span class="order-tag order-tag--' + h(order.status) + '">' + status + '</span><span class="order-meta">' +
     (delivery ? 'Доставка' : 'Самовывоз') + '</span></span></summary><div class="order-body"><div><strong>' +
-    h(order.name) + '</strong> · ' + h(order.phone) + (delivery ? '<br>' + h(order.address) : '') +
+    h(order.name) + '</strong> · ' + h(order.phone) + paymentNote + promoNote + (order.address ? '<br>' + h(order.address) : '') +
     '</div><ul>' + lines + '</ul>' + summary + (terminal ? '' :
     '<form class="admin-order-form" data-order-form="' + number + '">' + (delivery ?
       '<label class="order-field">Расстояние от склада, км<input type="number" name="distance" min="0" max="' +
@@ -298,9 +316,9 @@ async function refreshData() {
   }
   renderProducts();
   renderOrders();
-  const { baseRubles, perKmRubles, maxKm } = snapshot.delivery;
-  $("#delivery-admin-tariff").textContent = baseRubles + " ₽ + " + perKmRubles +
-    " ₽ за начатый километр от склада, до " + maxKm + " км.";
+  const { cityRubles, remoteRubles, baseRubles, perKmRubles } = snapshot.delivery;
+  $("#delivery-admin-tariff").textContent = "Красноярск: " + (cityRubles ?? 1200) + " ₽ (удалённый район " +
+    (remoteRubles ?? 1500) + " ₽) · За город: " + baseRubles + " ₽ + " + perKmRubles + " ₽/км в обе стороны.";
 }
 
 async function refreshWithFeedback() {
@@ -328,13 +346,16 @@ $("#editor-form").addEventListener("submit", async (event) => {
   const current = editor;
   const submit = form.querySelector('[type="submit"]');
   if (submit.disabled) return;
-  const { title, price, available, incoming, details } = form.elements;
+  const { title, price, oldPrice, available, incoming, details } = form.elements;
   submit.disabled = true;
   try {
+    const priceKopecks = Math.round(price.valueAsNumber * 100);
+    const oldPriceVal = oldPrice.value.trim() ? Math.round(oldPrice.valueAsNumber * 100) : null;
     const patch = {
       title: title.value.trim(),
       details: details.value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean),
-      priceKopecks: Math.round(price.valueAsNumber * 100),
+      priceKopecks,
+      oldPriceKopecks: oldPriceVal && oldPriceVal > priceKopecks ? oldPriceVal : null,
       available: available.valueAsNumber,
       incoming: incoming.valueAsNumber,
     };
@@ -466,7 +487,7 @@ $("#admin-orders").addEventListener("submit", async (event) => {
             throw new Error("Расстояние должно быть от 0 до " + DELIVERY_TARIFF.maxKm + " км.");
           }
           order.distanceKm = km;
-          order.deliveryKopecks = 100 * (DELIVERY_TARIFF.baseRubles + DELIVERY_TARIFF.perKmRubles * Math.ceil(km));
+          order.deliveryKopecks = 100 * (DELIVERY_TARIFF.baseRubles + DELIVERY_TARIFF.perKmRubles * Math.ceil(km) * 2);
           order.totalKopecks = order.subtotalKopecks + order.deliveryKopecks;
         }
       }

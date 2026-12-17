@@ -197,9 +197,18 @@ body > header {
 }
 
 .admin-price {
+  display: flex;
+  flex-direction: column;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.admin-old-price {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  text-decoration: line-through;
 }
 
 .admin-list .availability-badge {
@@ -342,10 +351,15 @@ body > header {
   justify-self: start;
 }
 
-.editor-numbers,
+.editor-numbers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 8px;
+}
+
 .editor-photo-form {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: end;
   gap: 8px;
 }
