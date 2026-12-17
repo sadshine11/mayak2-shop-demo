@@ -985,7 +985,7 @@ async function initialize() {
   catalog = payload.products.sort((a, b) => (featuredRanks.get(a.id) ?? 100) - (featuredRanks.get(b.id) ?? 100));
   byId = new Map(catalog.map((p) => [p.id, p]));
   const date = new Intl.DateTimeFormat("ru-RU", { timeZone: "UTC" }).format(new Date(payload.asOf));
-  $("#snapshot").textContent = "Маяк² · Демоверсия · прайс от " + date;
+  $("#snapshot").textContent = "Techno Express · Демоверсия · прайс от " + date;
   loadCart();
   if ($("#catalog")) {
     setupCatalog();

@@ -15,14 +15,14 @@ from serve import ROOT, product_content, read_data
 def rewrite_shell_for_depth(shell: str, prefix: str, title: str) -> tuple[str, str]:
     before, _, body = shell.partition("<!-- page content -->")
     _, _, after = body.partition("<!-- end page content -->")
-    before = before.replace("Маяк² — бытовая техника</title>", f"{escape(title)} · Маяк²</title>")
+    before = before.replace("Techno Express — бытовая техника в Красноярске</title>", f"{escape(title)} · Techno Express</title>")
     before = re.sub(
         r'<meta name="description" content="[^"]*">',
-        lambda _: f'<meta name="description" content="{escape(title)}. Каталог бытовой техники Маяк².">',
+        lambda _: f'<meta name="description" content="{escape(title)}. Каталог бытовой техники Techno Express.">',
         before,
         count=1,
     )
-    for asset in ("assets/fonts.css", "styles.css", "app.js"):
+    for asset in ("assets/fonts.css", "assets/logo.webp", "styles.css", "app.js"):
         before = before.replace(f'href="{asset}', f'href="{prefix}{asset}').replace(f'src="{asset}', f'src="{prefix}{asset}')
     before = before.replace('href="./"', f'href="{prefix}"').replace('href="#', f'href="{prefix}#').replace('action="#', f'action="{prefix}#')
     after = after.replace('href="#', f'href="{prefix}#').replace('href="admin/"', f'href="{prefix}admin/"')
@@ -45,6 +45,7 @@ def build(output_dir: Path, base_path: str = "/mayak2-shop-demo/") -> None:
     admin_html = (ROOT / "admin.html").read_text(encoding="utf-8")
     admin_html = (
         admin_html.replace('href="/assets/fonts.css"', 'href="../assets/fonts.css"')
+        .replace('src="/assets/logo.webp"', 'src="../assets/logo.webp"')
         .replace('href="/styles.css', 'href="../styles.css')
         .replace('href="/admin.css', 'href="../admin.css')
         .replace('src="/admin.js', 'src="../admin.js')

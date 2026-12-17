@@ -202,20 +202,27 @@ section[id] {
 }
 
 .brand {
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: var(--ink);
   white-space: nowrap;
   flex-shrink: 0;
-  font-optical-sizing: auto;
 }
 
-.brand sup {
-  margin-left: 1px;
-  font-size: 0.52em;
-  vertical-align: super;
+.brand__logo {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  flex: none;
+}
+
+.brand__name {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-optical-sizing: auto;
 }
 
 .header__right {
@@ -1913,6 +1920,15 @@ section[id] {
 
   .brand {
     order: 1;
+    gap: 8px;
+  }
+
+  .brand__logo {
+    height: 34px;
+  }
+
+  .brand__name {
+    font-size: 17px;
   }
 
   .btn-cart {

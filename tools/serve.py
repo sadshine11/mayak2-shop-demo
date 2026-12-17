@@ -286,11 +286,11 @@ class ShopHandler(SimpleHTTPRequestHandler):
         shell = (ROOT / "index.html").read_text(encoding="utf-8")
         before, _, body = shell.partition("<!-- page content -->")
         _, _, after = body.partition("<!-- end page content -->")
-        before = before.replace("Маяк² — бытовая техника</title>", f"{escape(title)} · Маяк²</title>")
+        before = before.replace("Techno Express — бытовая техника в Красноярске</title>", f"{escape(title)} · Techno Express</title>")
         before = re.sub(r'<meta name="description" content="[^"]*">', lambda _: (
-            f'<meta name="description" content="{escape(title)}. Каталог бытовой техники Маяк².">'
+            f'<meta name="description" content="{escape(title)}. Каталог бытовой техники Techno Express.">'
         ), before, count=1)
-        for asset in ("assets/fonts.css", "styles.css", "app.js"):
+        for asset in ("assets/fonts.css", "assets/logo.webp", "styles.css", "app.js"):
             before = before.replace(f'href="{asset}', f'href="/{asset}').replace(f'src="{asset}', f'src="/{asset}')
         before = before.replace('href="./"', 'href="/"').replace('href="#', 'href="/#').replace('action="#', 'action="/#')
         after = after.replace('href="#', 'href="/#').replace('href="admin/"', 'href="/admin/"')
