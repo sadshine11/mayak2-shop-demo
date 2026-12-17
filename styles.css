@@ -1993,13 +1993,20 @@ section[id] {
   }
 
   .category-tile {
-    min-height: 82px;
-    padding: 12px;
+    min-height: 80px;
+    padding: 10px 10px 10px 12px;
+    gap: 8px;
+  }
+
+  .category-tile__label {
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
 
   .category-tile__thumb {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
   }
 
   .catalogue {
