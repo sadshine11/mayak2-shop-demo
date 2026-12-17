@@ -45,7 +45,7 @@ def build(output_dir: Path, base_path: str = "/mayak2-shop-demo/") -> None:
     admin_html = (ROOT / "admin.html").read_text(encoding="utf-8")
     admin_html = (
         admin_html.replace('href="/assets/fonts.css"', 'href="../assets/fonts.css"')
-        .replace('src="/assets/logo.webp"', 'src="../assets/logo.webp"')
+        .replace('src="/assets/logo.webp', 'src="../assets/logo.webp')
         .replace('href="/styles.css', 'href="../styles.css')
         .replace('href="/admin.css', 'href="../admin.css')
         .replace('src="/admin.js', 'src="../admin.js')

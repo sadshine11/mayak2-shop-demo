@@ -211,7 +211,7 @@ section[id] {
 }
 
 .brand__logo {
-  height: 42px;
+  height: 30px;
   width: auto;
   object-fit: contain;
   flex: none;
@@ -1947,7 +1947,7 @@ section[id] {
   }
 
   .brand__logo {
-    height: 34px;
+    height: 24px;
   }
 
   .brand__name {
