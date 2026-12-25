@@ -28,7 +28,7 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCT_PATH = re.compile(r"/products/sku-([^/]+)/?")
 PHOTO_PATH = re.compile(r"assets/products/[\w-]+\.webp", re.ASCII)
-STATIC = {"/", "/index.html", "/app.js", "/styles.css", "/admin.js", "/admin.css"}
+STATIC = {"/", "/index.html", "/privacy.html", "/offer.html", "/app.js", "/styles.css", "/admin.js", "/admin.css"}
 PUBLIC_DATA = {"/data/catalog.json", "/data/photos.json"}
 ASSET_PATH = re.compile(r"/assets/(?:products/)?[\w-]+\.(?:webp|woff2|css)", re.ASCII)
 UPLOAD_LIMIT = 10 * 1024 * 1024
@@ -293,7 +293,12 @@ class ShopHandler(SimpleHTTPRequestHandler):
         for asset in ("assets/fonts.css", "assets/logo.webp", "styles.css", "app.js"):
             before = before.replace(f'href="{asset}', f'href="/{asset}').replace(f'src="{asset}', f'src="/{asset}')
         before = before.replace('href="./"', 'href="/"').replace('href="#', 'href="/#').replace('action="#', 'action="/#')
-        after = after.replace('href="#', 'href="/#').replace('href="admin/"', 'href="/admin/"')
+        after = (
+            after.replace('href="#', 'href="/#')
+            .replace('href="admin/"', 'href="/admin/"')
+            .replace('href="offer.html"', 'href="/offer.html"')
+            .replace('href="privacy.html"', 'href="/privacy.html"')
+        )
         response = (before + main + after).encode("utf-8")
         return self.response_body(response, status, "text/html; charset=utf-8")
 

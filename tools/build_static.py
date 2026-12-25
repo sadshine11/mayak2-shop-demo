@@ -25,7 +25,12 @@ def rewrite_shell_for_depth(shell: str, prefix: str, title: str) -> tuple[str, s
     for asset in ("assets/fonts.css", "assets/logo.webp", "styles.css", "app.js"):
         before = before.replace(f'href="{asset}', f'href="{prefix}{asset}').replace(f'src="{asset}', f'src="{prefix}{asset}')
     before = before.replace('href="./"', f'href="{prefix}"').replace('href="#', f'href="{prefix}#').replace('action="#', f'action="{prefix}#')
-    after = after.replace('href="#', f'href="{prefix}#').replace('href="admin/"', f'href="{prefix}admin/"')
+    after = (
+        after.replace('href="#', f'href="{prefix}#')
+        .replace('href="admin/"', f'href="{prefix}admin/"')
+        .replace('href="offer.html"', f'href="{prefix}offer.html"')
+        .replace('href="privacy.html"', f'href="{prefix}privacy.html"')
+    )
     return before, after
 
 
@@ -35,7 +40,7 @@ def build(output_dir: Path, base_path: str = "/mayak2-shop-demo/") -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / ".nojekyll").write_text("", encoding="utf-8")
 
-    for filename in ("index.html", "styles.css", "app.js", "admin.css", "admin.js"):
+    for filename in ("index.html", "privacy.html", "offer.html", "styles.css", "app.js", "admin.css", "admin.js"):
         shutil.copy2(ROOT / filename, output_dir / filename)
     shutil.copytree(ROOT / "assets", output_dir / "assets")
     shutil.copytree(ROOT / "data", output_dir / "data")

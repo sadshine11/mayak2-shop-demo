@@ -561,6 +561,7 @@ function startCheckout() {
     "</div></fieldset>" +
     '<label class="order-field">Имя<input name="name" autocomplete="given-name" required maxlength="70"></label>' +
     '<label class="order-field">Телефон<input name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="22" placeholder="+7 900 000-00-00"></label>' +
+    '<label class="consent-row"><input type="checkbox" name="consent" required checked><span>Согласен с <a href="' + appUrl("offer.html") + '" target="_blank" rel="noopener">офертой</a> и <a href="' + appUrl("privacy.html") + '" target="_blank" rel="noopener">политикой конфиденциальности</a></span></label>' +
     '<p class="checkout-note" id="checkout-delivery" hidden>Доставка до подъезда. Подъём на этаж и грузчики оплачиваются отдельно. Итоговую сумму подтвердит менеджер по звонку.</p>' +
     '<p class="field-error" id="checkout-error" role="alert" hidden></p>' +
     '<div class="checkout-actions"><button class="button outline" type="button" id="back-to-cart">К корзине</button>' +
@@ -989,7 +990,7 @@ async function initialize() {
   catalog = payload.products.sort((a, b) => (featuredRanks.get(a.id) ?? 100) - (featuredRanks.get(b.id) ?? 100));
   byId = new Map(catalog.map((p) => [p.id, p]));
   const date = new Intl.DateTimeFormat("ru-RU", { timeZone: "UTC" }).format(new Date(payload.asOf));
-  $("#snapshot").textContent = "Techno Express · Демоверсия · прайс от " + date;
+  $("#snapshot").textContent = "Techno Express · прайс от " + date;
   loadCart();
   if ($("#catalog")) {
     setupCatalog();

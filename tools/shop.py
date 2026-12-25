@@ -1,13 +1,16 @@
 from contextlib import closing
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation, ROUND_CEILING
+from email.message import EmailMessage
 from hashlib import sha256
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
+import smtplib
 import sqlite3
-from threading import Lock
+from threading import Lock, Thread
 from uuid import UUID, uuid4
 
 from PIL import Image, ImageOps, UnidentifiedImageError
@@ -27,9 +30,77 @@ DELIVERY = {
     "roundTrip": True,
     "maxKm": 100,
 }
+PROMO_CODES = {
+    "SKIDKA5": ("percent", 5),
+    "PROMO1000": ("fixed", 100_000),
+}
+PAYMENT_DISCOUNT_PERCENT = 3
+PAYMENT_LABELS = {"sbp": "СБП / QR (−3%)", "cash": "Наличные (−3%)", "card": "Картой на сайте"}
 STATES = {"new": ("new", "confirmed", "cancelled"),
           "confirmed": ("confirmed", "completed", "cancelled"),
           "completed": ("completed",), "cancelled": ("cancelled",)}
+
+
+def format_rubles(kopecks):
+    rubles, kop = divmod(int(kopecks), 100)
+    text = f"{rubles:,}".replace(",", " ")
+    return f"{text},{kop:02d} ₽" if kop else f"{text} ₽"
+
+
+def send_order_email(number, order, delivery_kopecks):
+    host = os.environ.get("MAYAK_SMTP_HOST", "").strip()
+    user = os.environ.get("MAYAK_SMTP_USER", "").strip()
+    password = os.environ.get("MAYAK_SMTP_PASSWORD", "").strip()
+    recipient = os.environ.get("MAYAK_ORDER_EMAIL", "t-expres@mail.ru").strip()
+    if not (host and user and password and recipient):
+        return
+    port = int(os.environ.get("MAYAK_SMTP_PORT", "465"))
+    lines = [
+        f"Новый заказ № {number} — Techno Express",
+        "",
+        f"Покупатель: {order['name']}",
+        f"Телефон: {order['phone']}",
+        f"Получение: {'Доставка' if order['fulfillment'] == 'delivery' else 'Самовывоз'}",
+    ]
+    if order.get("address"):
+        lines.append(f"Адрес / пункт: {order['address']}")
+    payment_code = order.get("payment", "card")
+    lines.append(f"Оплата: {PAYMENT_LABELS.get(payment_code, payment_code)}")
+    if order.get("promoCode"):
+        lines.append(f"Промокод: {order['promoCode']}")
+    lines.append("")
+    lines.append("Товары:")
+    for item in order["items"]:
+        lines.append(f"  - {item['title']} (SKU {item['id']}) × {item['quantity']} шт. — {format_rubles(item['unitPriceKopecks'])}")
+    lines.append("")
+    lines.append(f"Товары с учётом скидок: {format_rubles(order['subtotalKopecks'])}")
+    if delivery_kopecks is not None:
+        lines.append(f"Доставка: {format_rubles(delivery_kopecks)}")
+        lines.append(f"Итого: {format_rubles(order['subtotalKopecks'] + delivery_kopecks)}")
+    else:
+        lines.append("Доставка: уточняется менеджером")
+
+    msg = EmailMessage()
+    msg["Subject"] = f"Новый заказ № {number} — Techno Express"
+    msg["From"] = user
+    msg["To"] = recipient
+    msg.set_content("\n".join(lines))
+
+    def _deliver():
+        try:
+            if port == 465:
+                with smtplib.SMTP_SSL(host, port, timeout=15) as smtp:
+                    smtp.login(user, password)
+                    smtp.send_message(msg)
+            else:
+                with smtplib.SMTP(host, port, timeout=15) as smtp:
+                    smtp.starttls()
+                    smtp.login(user, password)
+                    smtp.send_message(msg)
+        except Exception as exc:
+            print(f"[email] failed for order {number}: {exc}", flush=True)
+
+    Thread(target=_deliver, daemon=True).start()
 
 
 class ShopError(Exception):
@@ -223,7 +294,28 @@ class Shop:
         fulfillment = data.get("fulfillment")
         if fulfillment not in ("pickup", "delivery"):
             raise ShopError("Выберите способ получения.")
-        address = field(data.get("address"), "Адрес доставки", 180) if fulfillment == "delivery" else ""
+        address = field(data.get("address"), "Адрес доставки", 180, required=(fulfillment == "delivery"))
+        payment = data.get("payment") or "card"
+        if payment not in PAYMENT_LABELS:
+            raise ShopError("Выберите способ оплаты.")
+        promo_code = str(data.get("promoCode") or "").strip().upper()
+        if promo_code and promo_code not in PROMO_CODES:
+            raise ShopError("Неизвестный промокод.")
+        delivery_zone = str(data.get("deliveryZone") or ("city" if fulfillment == "delivery" else "pickup"))
+        distance_km = None
+        delivery_kopecks = 0
+        if fulfillment == "delivery":
+            if delivery_zone in ("city", "remote"):
+                calc = delivery_price(None, zone=delivery_zone)
+                delivery_kopecks = calc["priceKopecks"]
+            else:
+                raw_km = data.get("distanceKm")
+                if raw_km is not None and raw_km != "":
+                    calc = delivery_price(raw_km, zone="suburb")
+                    distance_km = calc["distanceKm"]
+                    delivery_kopecks = calc["priceKopecks"]
+                else:
+                    delivery_kopecks = None
         requested = data.get("items")
         if not isinstance(requested, list) or not 1 <= len(requested) <= 200:
             raise ShopError("В корзине нет товаров или она превышает 200 позиций.")
@@ -235,7 +327,7 @@ class Shop:
             if code in quantities:
                 raise ShopError("Обновите корзину и повторите оформление.")
             quantities[code] = integer(row.get("quantity"), "Количество", 1, 999_999)
-        identifying = sha256(json_dump([name, phone, fulfillment, address, sorted(quantities.items())]).encode()).hexdigest()
+        identifying = sha256(json_dump([name, phone, fulfillment, address, payment, promo_code, sorted(quantities.items())]).encode()).hexdigest()
         with self.catalog_lock, closing(self.connection()) as db, db:
             db.execute("BEGIN IMMEDIATE")
             existing = db.execute("SELECT number, request_json FROM orders WHERE request_key=?", (request_key,)).fetchone()
@@ -257,12 +349,28 @@ class Shop:
             subtotal = sum(line["unitPriceKopecks"] * line["quantity"] for line in lines)
             if data.get("subtotalKopecks") != subtotal:
                 raise ShopError("Цены изменились. Обновите страницу и проверьте корзину.", 409)
-            order = {"name": name, "phone": phone, "address": address, "fulfillment": fulfillment,
-                     "items": lines, "subtotalKopecks": subtotal}
+            promo_discount = 0
+            if promo_code:
+                kind, value = PROMO_CODES[promo_code]
+                promo_discount = round(subtotal * value / 100) if kind == "percent" else min(subtotal, value)
+            after_promo = max(0, subtotal - promo_discount)
+            payment_discount = round(after_promo * PAYMENT_DISCOUNT_PERCENT / 100) if payment in ("sbp", "cash") else 0
+            goods_total = max(0, after_promo - payment_discount)
+            order = {
+                "name": name,
+                "phone": phone,
+                "address": address,
+                "fulfillment": fulfillment,
+                "payment": payment,
+                "promoCode": promo_code,
+                "items": lines,
+                "subtotalKopecks": goods_total,
+            }
             number = uuid4().hex[:12].upper()
             created = datetime.now(timezone.utc).isoformat(timespec="seconds")
-            db.execute("INSERT INTO orders VALUES (?, ?, ?, ?, ?, 'new', NULL, ?)",
-                       (number, request_key, identifying, created, json_dump(order), 0 if fulfillment == "pickup" else None))
+            db.execute("INSERT INTO orders VALUES (?, ?, ?, ?, ?, 'new', ?, ?)",
+                       (number, request_key, identifying, created, json_dump(order), distance_km, delivery_kopecks))
+        send_order_email(number, order, delivery_kopecks)
         return {"number": number, "status": "new"}
 
     def update_order(self, number, data):
